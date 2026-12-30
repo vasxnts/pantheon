@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfe1e3"/>
+      <stop offset="100%" stop-color="#c9cdd1"/>
+    </linearGradient>
+    <linearGradient id="cotton" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f1eb"/>
+      <stop offset="100%" stop-color="#e4e0d8"/>
+    </linearGradient>
+    <filter id="sh" x="-15%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#22252a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="360" height="500" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <path d="M44 40 L316 39 L318 175 L315 340 L317 458 L45 460 L42 308 L45 150 Z" fill="url(#cotton)"/>
+  </g>
+
+  <!-- Razor-thin crimson vertical axis thread -->
+  <line x1="180" y1="74" x2="180" y2="432" stroke="#a61e34" stroke-width="1.4" opacity="0.88"/>
+
+  <!-- Isometric impossible tower of arches & stairs -->
+  <g fill="none" stroke="#1f1e1c" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base pedestal blocks -->
+    <polygon points="180,350 232,374 180,398 128,374" fill="#eeebe3"/>
+    <polygon points="128,374 180,398 180,418 128,394" fill="#e5e1d8"/>
+    <polygon points="232,374 180,398 180,418 232,394" fill="#dbd7cd"/>
+    <!-- Base arches -->
+    <path d="M140 392 V378 A8 8 0 0 1 156 378 V399"/>
+    <path d="M204 399 V378 A8 8 0 0 1 220 378 V392"/>
+    <!-- Lower grand staircase block -->
+    <polygon points="180,296 226,317 180,338 134,317" fill="#f1eee7"/>
+    <polygon points="134,317 180,338 180,378 134,357" fill="#eae6de"/>
+    <polygon points="226,317 180,338 180,378 226,357" fill="#dfdace"/>
+    <path d="M146 359 V338 A7 7 0 0 1 160 338 V366"/>
+    <path d="M164 368 V347 A6 6 0 0 1 176 347 V374"/>
+    <path d="M188 372 V346 A7 7 0 0 1 202 346 V365"/>
+    <path d="M206 363 V337 A6 6 0 0 1 218 337 V356"/>
+    <!-- Mid floating bridge & wing -->
+    <polygon points="116,288 158,269 190,284 148,303" fill="#f2efe9"/>
+    <polygon points="116,288 148,303 148,325 116,310" fill="#e2ddd3"/>
+    <polygon points="244,274 202,255 170,270 212,289" fill="#f2efe9"/>
+    <polygon points="244,274 212,289 212,312 244,297" fill="#d9d4c8"/>
+    <!-- Mid tower chamber -->
+    <polygon points="180,206 230,229 180,252 130,229" fill="#f3f0ea"/>
+    <polygon points="130,229 180,252 180,298 130,275" fill="#ebe7df"/>
+    <polygon points="230,229 180,252 180,298 230,275" fill="#dcd7cc"/>
+    <path d="M142 276 V251 A8 8 0 0 1 158 251 V283"/>
+    <path d="M162 286 V261 A7 7 0 0 1 176 261 V293"/>
+    <path d="M186 293 V261 A7 7 0 0 1 200 261 V286"/>
+    <path d="M205 283 V251 A8 8 0 0 1 221 251 V276"/>
+    <!-- Diagonal Escher stairs -->
+    <polyline points="122,252 132,248 132,254 142,250 142,256 152,252 152,258"/>
+    <polyline points="238,242 228,246 228,240 218,244 218,238 208,242"/>
+    <!-- Upper colonnade pavilion -->
+    <polygon points="180,148 220,166 180,184 140,166" fill="#f4f2ec"/>
+    <polygon points="140,166 180,184 180,224 140,206" fill="#ebe7de"/>
+    <polygon points="220,166 180,184 180,224 220,206" fill="#dcd6ca"/>
+    <path d="M149 208 V184 A6 6 0 0 1 161 184 V214"/>
+    <path d="M165 216 V192 A6 6 0 0 1 177 192 V222"/>
+    <path d="M184 221 V192 A6 6 0 0 1 196 192 V215"/>
+    <path d="M200 213 V184 A6 6 0 0 1 212 184 V207"/>
+    <!-- Crown turret & open dome -->
+    <polygon points="180,104 208,117 180,130 152,117" fill="#f5f3ed"/>
+    <polygon points="152,117 180,130 180,164 152,151" fill="#ebe6dc"/>
+    <polygon points="208,117 180,130 180,164 208,151" fill="#dbd5c9"/>
+    <path d="M162 154 V134 A6 6 0 0 1 174 134 V159"/>
+    <path d="M186 159 V134 A6 6 0 0 1 198 134 V154"/>
+    <path d="M166 109 A14 14 0 0 1 194 109" fill="none"/>
+    <line x1="180" y1="84" x2="180" y2="104"/>
+    <!-- Outer architectural callout ticks -->
+    <line x1="116" y1="310" x2="116" y2="338" opacity="0.5"/>
+    <line x1="244" y1="297" x2="244" y2="326" opacity="0.5"/>
+  </g>
+</svg>

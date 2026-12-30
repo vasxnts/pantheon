@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500">
+  <defs>
+    <linearGradient id="bgP" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e3e3e1"/>
+      <stop offset="100%" stop-color="#d2d1ce"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#f3eee2"/>
+      <stop offset="72%" stop-color="#eae2d2"/>
+      <stop offset="100%" stop-color="#d8cfbd"/>
+    </linearGradient>
+    <linearGradient id="obeliskSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#282624"/>
+      <stop offset="100%" stop-color="#11100f"/>
+    </linearGradient>
+    <filter id="shP" x="-15%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#2a2722" flood-opacity="0.22"/>
+    </filter>
+    <clipPath id="pc">
+      <rect x="44" y="40" width="272" height="420" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <rect width="360" height="500" fill="url(#bgP)"/>
+  <g filter="url(#shP)">
+    <rect x="44" y="40" width="272" height="420" rx="2" fill="url(#cream)"/>
+  </g>
+
+  <g clip-path="url(#pc)">
+    <!-- Vermilion sun dot -->
+    <circle cx="110" cy="142" r="17" fill="#ad292c"/>
+
+    <!-- Subtle desert dune horizon & stippled sand -->
+    <path d="M44 374 Q122 356 202 369 T316 364 L316 460 L44 460 Z" fill="#dfd7c5"/>
+    <path d="M44 402 Q156 382 248 412 T316 404 L316 460 L44 460 Z" fill="#d3cab6"/>
+
+    <!-- Fine dune texture speckles -->
+    <g fill="#6d6454" opacity="0.26">
+      <circle cx="84" cy="396" r="1.3"/><circle cx="118" cy="412" r="1.1"/><circle cx="164" cy="422" r="1.4"/>
+      <circle cx="204" cy="408" r="1.2"/><circle cx="242" cy="426" r="1.3"/><circle cx="276" cy="418" r="1.1"/>
+      <circle cx="96" cy="434" r="1.2"/><circle cx="144" cy="442" r="1.4"/><circle cx="222" cy="440" r="1.2"/>
+      <circle cx="268" cy="448" r="1.4"/><circle cx="184" cy="388" r="1.0"/><circle cx="294" cy="392" r="1.2"/>
+    </g>
+
+    <!-- Sharp diagonal monolith shadow -->
+    <polygon points="154,378 194,378 320,256 320,308" fill="#171615" opacity="0.88"/>
+
+    <!-- Stark brutalist black monolith obelisk -->
+    <polygon points="152,380 156,192 184,199 182,380" fill="url(#obeliskSide)"/>
+    <polygon points="184,199 198,205 194,378 182,380" fill="#0d0d0c"/>
+  </g>
+</svg>

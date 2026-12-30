@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500">
+  <defs>
+    <linearGradient id="studioBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c8085"/>
+      <stop offset="100%" stop-color="#61656a"/>
+    </linearGradient>
+    <linearGradient id="coverSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111216"/>
+      <stop offset="42%" stop-color="#131015"/>
+      <stop offset="68%" stop-color="#3c131b"/>
+      <stop offset="80%" stop-color="#b4292e"/>
+      <stop offset="86%" stop-color="#e3563a"/>
+      <stop offset="100%" stop-color="#1c0d11"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-15%" width="145%" height="140%">
+      <feDropShadow dx="4" dy="14" stdDeviation="14" flood-color="#15171a" flood-opacity="0.52"/>
+    </filter>
+    <clipPath id="bookClip">
+      <rect x="62" y="54" width="236" height="392" rx="3"/>
+    </clipPath>
+  </defs>
+
+  <rect width="360" height="500" fill="url(#studioBg)"/>
+  <g filter="url(#drop)">
+    <rect x="62" y="54" width="236" height="392" rx="3" fill="url(#coverSky)"/>
+  </g>
+  <g clip-path="url(#bookClip)">
+    <!-- Subtle horizon crimson sun haze -->
+    <ellipse cx="180" cy="316" rx="115" ry="44" fill="#df4b35" opacity="0.48"/>
+    <ellipse cx="180" cy="322" rx="74" ry="20" fill="#ff7f54" opacity="0.42"/>
+    <!-- Far glowing ridge -->
+    <path d="M62 324 L106 306 L142 316 L186 292 L236 312 L274 298 L298 310 L298 446 L62 446 Z" fill="#8b1d28"/>
+    <!-- Mid ridge -->
+    <path d="M62 346 L112 322 L152 338 L206 312 L254 334 L298 320 L298 446 L62 446 Z" fill="#461119"/>
+    <!-- Desert floor crimson river reflection -->
+    <path d="M62 366 L298 366 L298 446 L62 446 Z" fill="#170b0f"/>
+    <path d="M168 358 Q192 368 158 386 T194 426 L160 446 L132 446 Q178 416 146 392 T154 358 Z" fill="#c93632" opacity="0.44"/>
+    <!-- Foreground canyon silhouettes -->
+    <path d="M62 372 L102 356 L134 388 L156 382 L176 410 L216 402 L248 370 L298 362 L298 446 L62 446 Z" fill="#0d090b"/>
+  </g>
+</svg>

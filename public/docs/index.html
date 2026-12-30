@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANTHEON — Technical Documentation (/docs)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span style="width:36px;height:36px;border-radius:7px;background:#06070a;border:1px solid rgba(219,160,42,0.28);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <img src="/assets/pantheon-logo.svg" alt="Pantheon logo" width="30" height="30" style="display:block;" />
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">PANTHEON</span>
+          <span class="brand-sub">CANONICAL BOOK ARCHIVE &middot; /DOCS</span>
+        </div>
+      </a>
+
+      <nav class="topnav" aria-label="Primary documentation sections">
+        <a href="#overview" class="active">01 Overview</a>
+        <a href="#architecture">02 Architecture</a>
+        <a href="#schema">03 Schema</a>
+        <a href="#api">04 API</a>
+        <a href="#credentials">05 Credentials</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="spec-pill">PostgreSQL + pgvector</span>
+        <a href="#api" class="cta-pill">REST Spec &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Monumental Hero Showcase -->
+  <section class="hero" id="top">
+    <div class="hero-grid-lines" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="hero-halo" aria-hidden="true"></div>
+    <div class="hero-watermark" aria-hidden="true">PANTHEON</div>
+
+    <div class="hero-left">
+      <p class="eyebrow">Technical Specification &middot; v1.0</p>
+      <h1 class="hero-title">Work Normalization</h1>
+      <p class="hero-copy">
+        An IMDb-style literary catalog built around strict work normalization:
+        <code class="inline-code">1 Author &rarr; 1 Canonical Work &rarr; N Localized Editions</code>.
+        All ratings, reviews, and reading shelves unify on the canonical <code class="inline-code">Work</code> while language, translator, ISBN-13, and cover art switch dynamically.
+      </p>
+      <div class="hero-ctas">
+        <a href="#overview" class="btn-gold">Read Documentation &rarr;</a>
+        <a href="#api" class="btn-outline">API Endpoints (11)</a>
+      </div>
+    </div>
+
+    <div class="hero-bust-wrap">
+      <img src="/assets/pantheon-hero-bust.jpg" alt="Sculpted marble laureate bust with kintsugi golden codex centerpiece on obsidian backdrop" />
+    </div>
+
+    <aside class="hero-right-card" aria-label="Canonical resolution summary">
+      <div class="hero-card-head">
+        <span class="hero-card-label">CANONICAL RESOLUTION</span>
+        <span class="hero-card-ratio">1 : 1 : N</span>
+      </div>
+      <dl class="hero-kv-list">
+        <div class="hero-kv-row"><dt>Hierarchy</dt><dd>1 Author &rarr; 1 Work &rarr; N Editions</dd></div>
+        <div class="hero-kv-row"><dt>Vector Search</dt><dd>pgvector &middot; 384-d cosine similarity</dd></div>
+        <div class="hero-kv-row"><dt>ETL Pipeline</dt><dd>Wikidata SPARQL + Open Library</dd></div>
+        <div class="hero-kv-row"><dt>Cover Fallback</dt><dd>Deterministic SVG (seeded by ID)</dd></div>
+        <div class="hero-kv-row"><dt>Access Control</dt><dd>JWT &middot; user &amp; moderator roles</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <!-- Canonical Authors Pantheon Gallery -->
+  <section class="authors-band" aria-labelledby="authors-heading">
+    <div class="authors-inner">
+      <div class="authors-head">
+        <div>
+          <p class="eyebrow">The Literary Pantheon &middot; Seeded Authors</p>
+          <h2 class="authors-title" id="authors-heading">Canonical Authors &amp; Wikidata Entities</h2>
+        </div>
+        <p class="authors-sub">6 curated literary masters linked via <code class="inline-code">authors.wikidata_id</code> &rarr; canonical works</p>
+      </div>
+
+      <div class="authors-grid">
+        <article class="author-card">
+          <div class="author-rim"></div>
+          <div class="author-portrait">
+            <img src="/assets/authors/dostoevsky.jpg" alt="Fyodor Dostoevsky monochrome chiaroscuro portrait" />
+          </div>
+          <div class="author-meta">
+            <h3 class="author-name">DOSTOEVSKY</h3>
+            <p class="author-work">1821&ndash;1881 &middot; Crime &amp; Punishment</p>
+            <span class="author-qid">Q991 &middot; RU</span>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="author-rim"></div>
+          <div class="author-portrait">
+            <img src="/assets/authors/tolstoy.jpg" alt="Leo Tolstoy monochrome chiaroscuro portrait" />
+          </div>
+          <div class="author-meta">
+            <h3 class="author-name">TOLSTOY</h3>
+            <p class="author-work">1828&ndash;1910 &middot; War and Peace</p>
+            <span class="author-qid">Q7243 &middot; RU</span>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="author-rim"></div>
+          <div class="author-portrait">
+            <img src="/assets/authors/lem.jpg" alt="Stanislaw Lem monochrome chiaroscuro portrait" />
+          </div>
+          <div class="author-meta">
+            <h3 class="author-name">LEM</h3>
+            <p class="author-work">1921&ndash;2006 &middot; Solaris</p>
+            <span class="author-qid">Q229384 &middot; PL</span>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="author-rim"></div>
+          <div class="author-portrait">
+            <img src="/assets/authors/shakespeare.jpg" alt="William Shakespeare monochrome chiaroscuro portrait" />
+          </div>
+          <div class="author-meta">
+            <h3 class="author-name">SHAKESPEARE</h3>
+            <p class="author-work">1564&ndash;1616 &middot; Hamlet</p>
+            <span class="author-qid">Q692 &middot; EN</span>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="author-rim"></div>
+          <div class="author-portrait">
+            <img src="/assets/authors/dreiser.jpg" alt="Theodore Dreiser monochrome chiaroscuro portrait" />
+          </div>
+          <div class="author-meta">
+            <h3 class="author-name">DREISER</h3>
+            <p class="author-work">1871&ndash;1945 &middot; An American Tragedy</p>
+            <span class="author-qid">Q215810 &middot; EN</span>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="author-rim"></div>
+          <div class="author-portrait">
+            <img src="/assets/authors/stendhal.jpg" alt="Stendhal monochrome chiaroscuro portrait" />
+          </div>
+          <div class="author-meta">
+            <h3 class="author-name">STENDHAL</h3>
+            <p class="author-work">1783&ndash;1842 &middot; The Red and the Black</p>
+            <span class="author-qid">Q502 &middot; FR</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Documentation Shell -->
+  <div class="doc-shell">
+    <aside class="sidebar" aria-label="Documentation Table of Contents">
+      <div class="toc-card">
+        <p class="sidebar-eyebrow">TABLE OF CONTENTS</p>
+        <ul class="toc-list" id="toc-list">
+          <li><a href="#overview" class="active"><span class="toc-num">01</span>Overview &amp; Problem</a></li>
+          <li><a href="#architecture"><span class="toc-num">02</span>System Architecture</a></li>
+          <li><a href="#schema"><span class="toc-num">03</span>Database Schema &amp; ERD</a></li>
+          <li><a href="#api"><span class="toc-num">04</span>REST API Specification</a></li>
+          <li><a href="#credentials"><span class="toc-num">05</span>Demo Credentials</a></li>
+        </ul>
+      </div>
+
+      <div class="snap-card">
+        <p class="sidebar-eyebrow">PLATFORM SNAPSHOT</p>
+        <dl class="snap-kv">
+          <div class="snap-row"><dt>Database</dt><dd>PostgreSQL + pgvector</dd></div>
+          <div class="snap-row"><dt>Embedding Dim</dt><dd>VECTOR(384)</dd></div>
+          <div class="snap-row"><dt>Core Tables</dt><dd>6 Normalized Tables</dd></div>
+          <div class="snap-row"><dt>REST Endpoints</dt><dd>11 Routes</dd></div>
+          <div class="snap-row"><dt>ETL Sources</dt><dd>Wikidata + Open Library</dd></div>
+          <div class="snap-row"><dt>Cover Engine</dt><dd>Seeded SVG Fallback</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+
+      <!-- ============================================================ -->
+      <!-- SECTION 01: PROJECT OVERVIEW & PROBLEM STATEMENT             -->
+      <!-- ============================================================ -->
+      <section class="doc-section" id="overview">
+        <div class="section-header">
+          <div class="section-header-top">
+            <span class="section-num">01</span>
+            <div class="section-title-stack">
+              <p class="eyebrow">Project Overview &amp; Problem Statement</p>
+              <h2 class="section-title">Strict Work Normalization</h2>
+            </div>
+          </div>
+          <div class="section-rule"></div>
+        </div>
+
+        <p class="lead-copy">
+          <strong>Pantheon</strong> is an IMDb-style book catalog web application built around strict work normalization. Instead of duplicating ratings and reviews across every translation or reprint, all reader engagement anchors directly to a single canonical <code class="inline-code">Work</code>.
+        </p>
+
+        <div class="compare-grid">
+          <article class="compare-card">
+            <div class="compare-head">
+              <h3>Traditional Catalogs (Goodreads)</h3>
+              <span class="tag-pill tag-frag">FRAGMENTED</span>
+            </div>
+            <ul>
+              <li>A single literary work is duplicated dozens of times across different languages, covers, and reprints.</li>
+              <li>Ratings, reviews, and reading statistics fragment across isolated edition rows.</li>
+              <li>Search results become cluttered with duplicate entries for the same book.</li>
+            </ul>
+          </article>
+
+          <article class="compare-card highlight">
+            <div class="compare-head">
+              <h3>The Pantheon Solution</h3>
+              <span class="tag-pill tag-canon">1 : 1 : N CANONICAL</span>
+            </div>
+            <ul>
+              <li>Strict relational hierarchy: <code class="inline-code">1 Author &rarr; 1 Canonical Work &rarr; N Localized Editions</code>.</li>
+              <li>All ratings, reviews, and user shelves attach exclusively to the canonical <code class="inline-code">Work</code>.</li>
+              <li>Language, translator, ISBN-13, and cover art switch dynamically inside the book page as edition variants.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="flow-banner" aria-label="Canonical entity hierarchy">
+          <div class="flow-step">
+            <strong>1 AUTHOR</strong>
+            <span>authors.wikidata_id = "Q991"</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <div class="flow-step">
+            <strong>1 CANONICAL WORK</strong>
+            <span>works.average_rating &middot; embedding VECTOR(384)</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <div class="flow-step">
+            <strong>N LOCALIZED EDITIONS</strong>
+            <span>editions.language_code &middot; isbn_13 &middot; cover_url</span>
+          </div>
+        </div>
+
+        <div class="code-well">
+          <div class="code-well-head">
+            <span class="code-well-label">CANONICAL WORK &amp; LOCALIZED EDITION VARIANTS (JSON)</span>
+            <button class="copy-btn" type="button" data-copy-target="overview-json">Copy JSON</button>
+          </div>
+          <pre><code id="overview-json">{
+  "author": { "id": "a_991", "name": "Fyodor Dostoevsky", "wikidata_id": "Q991" },
+  "work": {
+    "id": "w_crime_punishment",
+    "canonical_title": "Преступление и наказание",
+    "original_language": "ru",
+    "first_publish_year": 1866,
+    "average_rating": 4.86,
+    "ratings_count": 4120
+  },
+  "editions": [
+    { "language_code": "en", "title": "Crime and Punishment", "translator": "Oliver Ready", "isbn_13": "9780143107637", "status": "approved" },
+    { "language_code": "pl", "title": "Zbrodnia i kara", "translator": "Czeslaw Jastrzebiec-Kozlowski", "isbn_13": "9788308049051", "status": "approved" },
+    { "language_code": "uk", "title": "Злочин і кара", "translator": "Ivan Sergeev", "isbn_13": "9789660378414", "cover_url": null, "status": "approved" }
+  ]
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 02: SYSTEM ARCHITECTURE                              -->
+      <!-- ============================================================ -->
+      <section class="doc-section" id="architecture">
+        <div class="section-header">
+          <div class="section-header-top">
+            <span class="section-num">02</span>
+            <div class="section-title-stack">
+              <p class="eyebrow">System Architecture</p>
+              <h2 class="section-title">Decoupled Client-Server &amp; Vector Pipeline</h2>
+            </div>
+          </div>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="diagram-panel">
+          <div class="diagram-head">
+            <span class="diagram-title">FIG 2.1 &mdash; PANTHEON SYSTEM ARCHITECTURE &amp; ETL TOPOLOGY</span>
+            <span class="diagram-sub">SPA/SSR &harr; REST API &harr; PostgreSQL + pgvector &larr; Python ETL</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 932 350" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pantheon System Architecture Diagram">
+              <!-- Frontend Box -->
+              <rect x="8" y="16" width="268" height="162" rx="10" fill="#121722" stroke="#D4AF6A" stroke-opacity="0.55" />
+              <text x="26" y="46" fill="#F2EFE9" font-family="Cormorant Garamond, Georgia, serif" font-size="21" font-weight="600">Frontend Client</text>
+              <rect x="190" y="29" width="70" height="20" rx="4" fill="#D4AF6A" fill-opacity="0.14" />
+              <text x="225" y="43" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">SPA / SSR</text>
+              <text x="26" y="76" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; Routing &amp; multi-criteria filtering</text>
+              <text x="26" y="98" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; Instant edition/lang switching</text>
+              <text x="26" y="120" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; Deterministic SVG cover gen</text>
+              <text x="34" y="138" fill="#D4AF6A" font-family="JetBrains Mono, monospace" font-size="10">(seeded by id when cover_url===null)</text>
+
+              <!-- Arrow 1 -->
+              <path d="M286 97 H324" stroke="#D4AF6A" stroke-width="1.6" />
+              <path d="M293 91 L285 97 L293 103 M317 91 L325 97 L317 103" stroke="#D4AF6A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="305" y="83" text-anchor="middle" fill="#6E7585" font-family="JetBrains Mono, monospace" font-size="9">HTTPS</text>
+
+              <!-- Backend API Box -->
+              <rect x="334" y="16" width="268" height="162" rx="10" fill="#121722" stroke="#D4AF6A" />
+              <text x="352" y="46" fill="#F2EFE9" font-family="Cormorant Garamond, Georgia, serif" font-size="21" font-weight="600">Backend REST API</text>
+              <rect x="514" y="29" width="72" height="20" rx="4" fill="#D4AF6A" fill-opacity="0.14" />
+              <text x="550" y="43" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">JWT &middot; RBAC</text>
+              <text x="352" y="76" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; JWT auth &amp; RBAC (user, moderator)</text>
+              <text x="352" y="98" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; Atomic rating recalculation</text>
+              <text x="352" y="120" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; Full-text &amp; semantic search</text>
+              <text x="360" y="138" fill="#D4AF6A" font-family="JetBrains Mono, monospace" font-size="10">POST /reviews &rarr; transactional update</text>
+
+              <!-- Arrow 2 -->
+              <path d="M612 97 H650" stroke="#D4AF6A" stroke-width="1.6" />
+              <path d="M619 91 L611 97 L619 103 M643 91 L651 97 L643 103" stroke="#D4AF6A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="631" y="83" text-anchor="middle" fill="#6E7585" font-family="JetBrains Mono, monospace" font-size="9">SQL</text>
+
+              <!-- Database Box -->
+              <rect x="660" y="16" width="264" height="162" rx="10" fill="#121722" stroke="#5EC29A" stroke-opacity="0.7" />
+              <text x="678" y="46" fill="#F2EFE9" font-family="Cormorant Garamond, Georgia, serif" font-size="21" font-weight="600">PostgreSQL + pgvector</text>
+              <rect x="838" y="29" width="72" height="20" rx="4" fill="#0E241C" stroke="#5EC29A" stroke-opacity="0.4" />
+              <text x="874" y="43" text-anchor="middle" fill="#5EC29A" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">VECTOR(384)</text>
+              <text x="678" y="76" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; 6 normalized relational tables</text>
+              <text x="678" y="98" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; 384-d synopsis vector embeddings</text>
+              <text x="678" y="120" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="11.5">&bull; Cosine distance ranking for</text>
+              <text x="686" y="138" fill="#5EC29A" font-family="JetBrains Mono, monospace" font-size="10">"Similar Books" recommendations</text>
+
+              <!-- ETL Up Arrow -->
+              <path d="M792 228 V186" stroke="#D4AF6A" stroke-width="1.6" />
+              <path d="M786 194 L792 186 L798 194" stroke="#D4AF6A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <text x="774" y="211" text-anchor="end" fill="#D4AF6A" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">INITIAL DATABASE SEEDING &amp; COVER VALIDATION</text>
+
+              <!-- ETL Pipeline Box -->
+              <rect x="8" y="232" width="916" height="104" rx="10" fill="#0E121B" stroke="#1F2636" />
+              <text x="28" y="262" fill="#F2EFE9" font-family="Cormorant Garamond, Georgia, serif" font-size="21" font-weight="600">Standalone Python ETL &amp; Data Seeding Pipeline</text>
+              <text x="28" y="283" fill="#A6AAB4" font-family="Inter, sans-serif" font-size="12">Extracts canonical author&ndash;work graphs, validates ISBN-13 edition metadata, and checks cover availability before insertion.</text>
+              <rect x="28" y="298" width="232" height="24" rx="5" fill="#121722" stroke="#D4AF6A" stroke-opacity="0.4" />
+              <text x="144" y="314" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10.5">Wikidata SPARQL (Author&ndash;Work)</text>
+              <rect x="272" y="298" width="222" height="24" rx="5" fill="#121722" stroke="#D4AF6A" stroke-opacity="0.4" />
+              <text x="383" y="314" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10.5">Open Library API (ISBN-13)</text>
+              <rect x="506" y="298" width="234" height="24" rx="5" fill="#121722" stroke="#D4AF6A" stroke-opacity="0.4" />
+              <text x="623" y="314" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10.5">Covers API (?default=false)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Frontend</h3>
+              <span class="tag-pill tag-canon">SPA / SSR</span>
+            </div>
+            <p>Routing, catalog browsing, multi-criteria filtering, instant edition/language switching without page reloads, and a deterministic SVG cover generator seeded by the <code class="inline-code">id</code> hash whenever <code class="inline-code">cover_url === null</code>.</p>
+          </article>
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Backend API</h3>
+              <span class="tag-pill tag-canon">REST + JWT</span>
+            </div>
+            <p>RESTful API with JWT authentication, role-based access control (<code class="inline-code">user</code>, <code class="inline-code">moderator</code>), transactional rating recalculation, and full-text plus semantic similarity search.</p>
+          </article>
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>Database</h3>
+              <span class="tag-pill method-get">PGVECTOR</span>
+            </div>
+            <p>PostgreSQL equipped with the <code class="inline-code">pgvector</code> extension, storing 384-dimensional synopsis embeddings on <code class="inline-code">works.embedding</code> for cosine-distance "Similar Books" recommendations.</p>
+          </article>
+          <article class="arch-card">
+            <div class="arch-card-head">
+              <h3>ETL &amp; Data Seeding</h3>
+              <span class="tag-pill tag-canon">PYTHON</span>
+            </div>
+            <p>Standalone Python pipeline for initial database seeding via <strong>Wikidata SPARQL</strong> (author&ndash;work relationships) and <strong>Open Library API / Covers API</strong> (edition metadata, ISBN-13, and cover validation via <code class="inline-code">?default=false</code>).</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 03: DATABASE SCHEMA (ER DIAGRAM + 6 TABLES)          -->
+      <!-- ============================================================ -->
+      <section class="doc-section" id="schema">
+        <div class="section-header">
+          <div class="section-header-top">
+            <span class="section-num">03</span>
+            <div class="section-title-stack">
+              <p class="eyebrow">Database Schema (PostgreSQL + pgvector)</p>
+              <h2 class="section-title">Entity-Relationship Model &amp; Tables</h2>
+            </div>
+          </div>
+          <div class="section-rule"></div>
+        </div>
+
+        <!-- Vector ER Diagram -->
+        <div class="diagram-panel">
+          <div class="diagram-head">
+            <span class="diagram-title">FIG 3.1 &mdash; DATABASE ER DIAGRAM WITH EXPLICIT CARDINALITY (1:N / N:1) &amp; PK/FK</span>
+            <span class="diagram-sub">6 Relational Tables &middot; ON DELETE CASCADE &middot; UNIQUE(user_id, work_id)</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 932 470" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pantheon Database ER Diagram">
+              <!-- Connectors -->
+              <!-- authors -> works -->
+              <path d="M222 108 H318" stroke="#D4AF6A" stroke-width="1.6" />
+              <path d="M310 102 L318 108 L310 114" stroke="#D4AF6A" stroke-width="1.6" stroke-linecap="round" />
+              <!-- works -> editions -->
+              <path d="M612 108 H708" stroke="#D4AF6A" stroke-width="1.6" />
+              <path d="M700 102 L708 108 L700 114" stroke="#D4AF6A" stroke-width="1.6" stroke-linecap="round" />
+              <!-- works -> reviews -->
+              <path d="M420 206 V278" stroke="#5EC29A" stroke-width="1.6" />
+              <path d="M414 270 L420 278 L426 270" stroke="#5EC29A" stroke-width="1.6" stroke-linecap="round" />
+              <!-- works -> user_lists -->
+              <path d="M526 206 V242 H814 V278" stroke="#7AA2F7" stroke-width="1.6" />
+              <path d="M808 270 L814 278 L820 270" stroke="#7AA2F7" stroke-width="1.6" stroke-linecap="round" />
+              <!-- users -> reviews -->
+              <path d="M222 350 H318" stroke="#5EC29A" stroke-width="1.6" />
+              <path d="M310 344 L318 350 L310 356" stroke="#5EC29A" stroke-width="1.6" stroke-linecap="round" />
+              <!-- users -> user_lists -->
+              <path d="M118 424 V452 H814 V424" stroke="#7AA2F7" stroke-width="1.6" stroke-dasharray="5 4" />
+              <path d="M808 432 L814 424 L820 432" stroke="#7AA2F7" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- authors box -->
+              <rect x="12" y="26" width="210" height="156" rx="8" fill="#121722" stroke="#D4AF6A" stroke-opacity="0.6" />
+              <text x="26" y="50" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">authors</text>
+              <line x1="26" y1="60" x2="208" y2="60" stroke="#1F2636" />
+              <text x="26" y="78" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#D4AF6A" font-weight="700">PK</tspan> id (UUID)</text>
+              <text x="26" y="98" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">name &middot; bio</text>
+              <text x="26" y="118" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">birth_year &middot; death_year</text>
+              <text x="26" y="138" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#7AA2F7" font-weight="700">UQ</tspan> wikidata_id (e.g. Q991)</text>
+
+              <!-- works box -->
+              <rect x="318" y="20" width="294" height="186" rx="8" fill="#121722" stroke="#D4AF6A" />
+              <text x="334" y="44" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">works (Canonical Works)</text>
+              <line x1="334" y1="54" x2="596" y2="54" stroke="#1F2636" />
+              <text x="334" y="72" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#D4AF6A" font-weight="700">PK</tspan> id (UUID)</text>
+              <text x="334" y="92" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#5EC29A" font-weight="700">FK</tspan> author_id &rarr; authors.id</text>
+              <text x="334" y="112" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">canonical_title &middot; original_language</text>
+              <text x="334" y="132" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">first_publish_year &middot; description</text>
+              <text x="334" y="152" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">average_rating (3,2) &middot; ratings_count</text>
+              <text x="334" y="172" fill="#5EC29A" font-family="JetBrains Mono, monospace" font-size="10.5">embedding VECTOR(384)</text>
+
+              <!-- editions box -->
+              <rect x="708" y="26" width="212" height="168" rx="8" fill="#121722" stroke="#D4AF6A" stroke-opacity="0.6" />
+              <text x="722" y="50" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">editions</text>
+              <line x1="722" y1="60" x2="906" y2="60" stroke="#1F2636" />
+              <text x="722" y="78" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#D4AF6A" font-weight="700">PK</tspan> id (UUID)</text>
+              <text x="722" y="98" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#5EC29A" font-weight="700">FK</tspan> work_id &rarr; works.id</text>
+              <text x="722" y="118" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">language_code &middot; title</text>
+              <text x="722" y="138" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#7AA2F7" font-weight="700">UQ</tspan> isbn_13 &middot; cover_url</text>
+              <text x="722" y="158" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">status (approved|pending)</text>
+
+              <!-- users box -->
+              <rect x="12" y="278" width="210" height="146" rx="8" fill="#121722" stroke="#1F2636" />
+              <text x="26" y="302" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">users</text>
+              <line x1="26" y1="312" x2="208" y2="312" stroke="#1F2636" />
+              <text x="26" y="330" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#D4AF6A" font-weight="700">PK</tspan> id (UUID)</text>
+              <text x="26" y="350" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#7AA2F7" font-weight="700">UQ</tspan> username &middot; email</text>
+              <text x="26" y="370" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">password_hash</text>
+              <text x="26" y="390" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">role (user|moderator)</text>
+
+              <!-- reviews box -->
+              <rect x="318" y="278" width="294" height="146" rx="8" fill="#121722" stroke="#5EC29A" stroke-opacity="0.7" />
+              <text x="334" y="302" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">reviews</text>
+              <line x1="334" y1="312" x2="596" y2="312" stroke="#1F2636" />
+              <text x="334" y="330" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#D4AF6A" font-weight="700">PK</tspan> id (UUID)</text>
+              <text x="334" y="350" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#5EC29A" font-weight="700">FK</tspan> user_id &middot; <tspan fill="#5EC29A" font-weight="700">FK</tspan> work_id</text>
+              <text x="334" y="370" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">rating (1..5) &middot; body</text>
+              <text x="334" y="390" fill="#5EC29A" font-family="JetBrains Mono, monospace" font-size="10.5">UNIQUE(user_id, work_id)</text>
+
+              <!-- user_lists box -->
+              <rect x="708" y="278" width="212" height="146" rx="8" fill="#121722" stroke="#1F2636" />
+              <text x="722" y="302" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">user_lists</text>
+              <line x1="722" y1="312" x2="906" y2="312" stroke="#1F2636" />
+              <text x="722" y="330" fill="#F2EFE9" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#D4AF6A" font-weight="700">PK</tspan> id (UUID)</text>
+              <text x="722" y="350" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5"><tspan fill="#5EC29A" font-weight="700">FK</tspan> user_id &middot; <tspan fill="#5EC29A" font-weight="700">FK</tspan> work_id</text>
+              <text x="722" y="370" fill="#A6AAB4" font-family="JetBrains Mono, monospace" font-size="10.5">shelf (want|reading|done)</text>
+              <text x="722" y="390" fill="#7AA2F7" font-family="JetBrains Mono, monospace" font-size="10.5">UNIQUE(user_id, work_id)</text>
+
+              <!-- Cardinality Pills -->
+              <rect x="247" y="96" width="44" height="22" rx="4" fill="#0E121B" stroke="#D4AF6A" stroke-opacity="0.5" />
+              <text x="269" y="111" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1 : N</text>
+
+              <rect x="637" y="96" width="44" height="22" rx="4" fill="#0E121B" stroke="#D4AF6A" stroke-opacity="0.5" />
+              <text x="659" y="111" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1 : N</text>
+
+              <rect x="398" y="230" width="44" height="22" rx="4" fill="#0E121B" stroke="#D4AF6A" stroke-opacity="0.5" />
+              <text x="420" y="245" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1 : N</text>
+
+              <rect x="646" y="231" width="44" height="22" rx="4" fill="#0E121B" stroke="#D4AF6A" stroke-opacity="0.5" />
+              <text x="668" y="246" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1 : N</text>
+
+              <rect x="247" y="339" width="44" height="22" rx="4" fill="#0E121B" stroke="#D4AF6A" stroke-opacity="0.5" />
+              <text x="269" y="354" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">N : 1</text>
+
+              <rect x="400" y="440" width="132" height="22" rx="4" fill="#0E121B" stroke="#D4AF6A" stroke-opacity="0.5" />
+              <text x="466" y="455" text-anchor="middle" fill="#E8CA8C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1 : N (user_lists)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 6 Complete Table Definitions -->
+        <div class="schema-grid">
+          <article class="schema-card">
+            <div class="schema-card-head">
+              <span class="schema-table-name">authors</span>
+              <span class="schema-table-sub">Canonical Creators</span>
+            </div>
+            <div class="schema-cols">
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">id</span><span class="col-type">UUID, PK</span></div><span class="col-desc">Unique author identifier</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">name</span><span class="col-type">VARCHAR, NOT NULL</span></div><span class="col-desc">Canonical author name</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">bio</span><span class="col-type">TEXT</span></div><span class="col-desc">Short biography</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">birth_year</span><span class="col-type">INT</span></div><span class="col-desc">Year of birth</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">death_year</span><span class="col-type">INT, NULL</span></div><span class="col-desc">Year of death</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">wikidata_id</span><span class="col-type">VARCHAR, UNIQUE</span></div><span class="col-desc">Wikidata entity ID (e.g., Q991)</span></div>
+            </div>
+          </article>
+
+          <article class="schema-card">
+            <div class="schema-card-head">
+              <span class="schema-table-name">works</span>
+              <span class="schema-table-sub">Canonical Works</span>
+            </div>
+            <div class="schema-cols">
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">id</span><span class="col-type">UUID, PK</span></div><span class="col-desc">Unique work identifier</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">author_id</span><span class="col-type">UUID, FK &rarr; authors.id</span></div><span class="col-desc">ON DELETE CASCADE</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">canonical_title</span><span class="col-type">VARCHAR, NOT NULL</span></div><span class="col-desc">Original work title</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">original_language</span><span class="col-type">VARCHAR(5), NOT NULL</span></div><span class="col-desc">ISO code (ru, en, de, fr, pl, uk)</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">first_publish_year / description</span><span class="col-type">INT / TEXT</span></div><span class="col-desc">Year of first publication &amp; work synopsis</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">average_rating / ratings_count</span><span class="col-type">NUMERIC(3,2) / INT</span></div><span class="col-desc">Default 0.00 / Default 0</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">embedding</span><span class="col-type">VECTOR(384), NULL</span></div><span class="col-desc">Synopsis vector embedding for semantic similarity</span></div>
+            </div>
+          </article>
+
+          <article class="schema-card">
+            <div class="schema-card-head">
+              <span class="schema-table-name">editions</span>
+              <span class="schema-table-sub">Localized Editions</span>
+            </div>
+            <div class="schema-cols">
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">id</span><span class="col-type">UUID, PK</span></div><span class="col-desc">Unique edition identifier</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">work_id</span><span class="col-type">UUID, FK &rarr; works.id</span></div><span class="col-desc">ON DELETE CASCADE</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">language_code</span><span class="col-type">VARCHAR(5), NOT NULL</span></div><span class="col-desc">Edition language (en, ru, pl, uk)</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">title / publisher / publish_year</span><span class="col-type">VARCHAR / VARCHAR / INT</span></div><span class="col-desc">Localized title, publishing house &amp; release year</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">isbn_13</span><span class="col-type">VARCHAR(13), UNIQUE</span></div><span class="col-desc">International Standard Book Number</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">translator / cover_url</span><span class="col-type">VARCHAR NULL / TEXT NULL</span></div><span class="col-desc">Translator &amp; verified cover URL (renders SVG when null)</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">status</span><span class="col-type">ENUM ('approved','pending')</span></div><span class="col-desc">Moderation status (DEFAULT 'approved')</span></div>
+            </div>
+          </article>
+
+          <article class="schema-card">
+            <div class="schema-card-head">
+              <span class="schema-table-name">users</span>
+              <span class="schema-table-sub">Accounts &amp; RBAC</span>
+            </div>
+            <div class="schema-cols">
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">id</span><span class="col-type">UUID, PK</span></div><span class="col-desc">Unique user identifier</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">username</span><span class="col-type">VARCHAR, UNIQUE, NOT NULL</span></div><span class="col-desc">Unique user handle</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">email</span><span class="col-type">VARCHAR, UNIQUE, NOT NULL</span></div><span class="col-desc">Unique authentication email</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">password_hash</span><span class="col-type">TEXT, NOT NULL</span></div><span class="col-desc">Salted password hash</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">role</span><span class="col-type">ENUM ('user','moderator')</span></div><span class="col-desc">DEFAULT 'user'</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">created_at</span><span class="col-type">TIMESTAMP, DEFAULT NOW()</span></div><span class="col-desc">Account creation timestamp</span></div>
+            </div>
+          </article>
+
+          <article class="schema-card">
+            <div class="schema-card-head">
+              <span class="schema-table-name">reviews</span>
+              <span class="schema-table-sub">Ratings &amp; Reviews</span>
+            </div>
+            <div class="schema-cols">
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">id</span><span class="col-type">UUID, PK</span></div><span class="col-desc">Unique review identifier</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">user_id</span><span class="col-type">UUID, FK &rarr; users.id</span></div><span class="col-desc">ON DELETE CASCADE</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">work_id</span><span class="col-type">UUID, FK &rarr; works.id</span></div><span class="col-desc">ON DELETE CASCADE</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">rating</span><span class="col-type">SMALLINT</span></div><span class="col-desc">CHECK rating BETWEEN 1 AND 5</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">body / created_at</span><span class="col-type">TEXT NULL / TIMESTAMP</span></div><span class="col-desc">Review text &amp; DEFAULT NOW()</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">Constraint</span><span class="col-type">UNIQUE(user_id, work_id)</span></div><span class="col-desc">At most one rating/review per user per canonical work</span></div>
+            </div>
+          </article>
+
+          <article class="schema-card">
+            <div class="schema-card-head">
+              <span class="schema-table-name">user_lists</span>
+              <span class="schema-table-sub">Reading Shelves</span>
+            </div>
+            <div class="schema-cols">
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">id</span><span class="col-type">UUID, PK</span></div><span class="col-desc">Unique list record identifier</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">user_id</span><span class="col-type">UUID, FK &rarr; users.id</span></div><span class="col-desc">ON DELETE CASCADE</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">work_id</span><span class="col-type">UUID, FK &rarr; works.id</span></div><span class="col-desc">ON DELETE CASCADE</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">shelf</span><span class="col-type">ENUM</span></div><span class="col-desc">'want_to_read', 'reading', 'completed'</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">updated_at</span><span class="col-type">TIMESTAMP, DEFAULT NOW()</span></div><span class="col-desc">Last shelf update timestamp</span></div>
+              <div class="schema-col"><div class="schema-col-top"><span class="col-name">Constraint</span><span class="col-type">UNIQUE(user_id, work_id)</span></div><span class="col-desc">One shelf membership per user per canonical work</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 04: REST API SPECIFICATION                           -->
+      <!-- ============================================================ -->
+      <section class="doc-section" id="api">
+        <div class="section-header">
+          <div class="section-header-top">
+            <span class="section-num">04</span>
+            <div class="section-title-stack">
+              <p class="eyebrow">REST API Specification &middot; 11 Endpoints</p>
+              <h2 class="section-title">Catalog, Moderation, Auth &amp; Shelves</h2>
+            </div>
+          </div>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="api-toolbar" role="toolbar" aria-label="Filter API endpoints by domain">
+          <button class="filter-btn active" type="button" data-api-filter="all">All (11)</button>
+          <button class="filter-btn" type="button" data-api-filter="catalog">Catalog &amp; Works (3)</button>
+          <button class="filter-btn" type="button" data-api-filter="moderation">Editions &amp; Moderation (3)</button>
+          <button class="filter-btn" type="button" data-api-filter="auth">Auth, Reviews &amp; Shelves (5)</button>
+        </div>
+
+        <!-- Group A -->
+        <div class="api-group" data-api-group="catalog">
+          <h3 class="api-group-title">Catalog &amp; Works</h3>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-get">GET</span>
+                <code class="endpoint-path" id="ep-get-works">/api/works</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-get-works">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Paginated list of canonical works with language fallback resolution (<code class="inline-code">lang &rarr; en &rarr; original</code>) and deduplicated full-text search across all localized <code class="inline-code">editions.title</code> entries.</p>
+            <div class="param-chips">
+              <span class="param-chip"><strong>page</strong></span>
+              <span class="param-chip"><strong>limit</strong></span>
+              <span class="param-chip"><strong>lang</strong> (fallback: lang &rarr; en &rarr; original)</span>
+              <span class="param-chip"><strong>author_id</strong></span>
+              <span class="param-chip"><strong>year_from</strong></span>
+              <span class="param-chip"><strong>year_to</strong></span>
+              <span class="param-chip"><strong>q</strong> (full-text across editions.title)</span>
+            </div>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE RESPONSE (200 OK)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-get-works">Copy JSON</button>
+              </div>
+              <pre><code id="json-get-works">{
+  "page": 1,
+  "limit": 20,
+  "works": [
+    {
+      "id": "w_991",
+      "canonical_title": "Преступление и наказание",
+      "display_title": "Zbrodnia i kara",
+      "average_rating": 4.86,
+      "ratings_count": 4120
+    }
+  ]
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-get">GET</span>
+                <code class="endpoint-path" id="ep-get-work">/api/works/:id</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-get-work">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Detailed work view returning <code class="inline-code">Work</code> metadata, <code class="inline-code">Author</code> object, array of approved <code class="inline-code">Editions</code>, user reviews, and similar works ranked by <code class="inline-code">pgvector</code> cosine distance.</p>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE RESPONSE (200 OK)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-get-work">Copy JSON</button>
+              </div>
+              <pre><code id="json-get-work">{
+  "work": { "id": "w_207", "canonical_title": "Solaris", "original_language": "pl", "average_rating": 4.74 },
+  "author": { "id": "a_229384", "name": "Stanislaw Lem", "wikidata_id": "Q229384" },
+  "editions": [
+    { "language_code": "en", "title": "Solaris", "isbn_13": "9780156027601", "status": "approved" }
+  ],
+  "reviews": [],
+  "similar_works": [{ "id": "w_318", "canonical_title": "The Futurological Congress", "distance": 0.14 }]
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-get">GET</span>
+                <code class="endpoint-path" id="ep-get-author">/api/authors/:id</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-get-author">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Author profile (<code class="inline-code">name</code>, <code class="inline-code">bio</code>, <code class="inline-code">birth_year</code>, <code class="inline-code">death_year</code>, <code class="inline-code">wikidata_id</code>) and list of canonical works.</p>
+          </article>
+        </div>
+
+        <!-- Group B -->
+        <div class="api-group" data-api-group="moderation">
+          <h3 class="api-group-title">Editions &amp; Moderation</h3>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-post">POST</span>
+                <code class="endpoint-path" id="ep-post-edition">/api/works/:id/editions</code>
+                <span class="auth-badge auth-user">AUTH: USER</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-post-edition">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Submit a new localized edition or translation for an existing canonical work (created with <code class="inline-code">status: pending</code>).</p>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE REQUEST BODY (JSON)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-post-edition">Copy JSON</button>
+              </div>
+              <pre><code id="json-post-edition">{
+  "language_code": "uk",
+  "title": "Соляріс",
+  "isbn_13": "9786175692851",
+  "publisher": "Navchalna Knyha",
+  "publish_year": 2016,
+  "translator": "Dmytro Andrukhiv",
+  "cover_url": null
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-get">GET</span>
+                <code class="endpoint-path" id="ep-get-pending">/api/admin/editions/pending</code>
+                <span class="auth-badge auth-mod">AUTH: MODERATOR</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-get-pending">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Retrieve the moderation queue of pending localized editions awaiting approval.</p>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-patch">PATCH</span>
+                <code class="endpoint-path" id="ep-patch-edition">/api/admin/editions/:id</code>
+                <span class="auth-badge auth-mod">AUTH: MODERATOR</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-patch-edition">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Approve (<code class="inline-code">approved</code>) or reject a submitted edition in the moderation queue.</p>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE REQUEST BODY (JSON)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-patch-edition">Copy JSON</button>
+              </div>
+              <pre><code id="json-patch-edition">{
+  "status": "approved"
+}</code></pre>
+            </div>
+          </article>
+        </div>
+
+        <!-- Group C -->
+        <div class="api-group" data-api-group="auth">
+          <h3 class="api-group-title">Authentication, Reviews &amp; Shelves</h3>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-post">POST</span>
+                <code class="endpoint-path" id="ep-register">/api/auth/register</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-register">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Register a new user account (assigned default <code class="inline-code">user</code> role).</p>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE REQUEST BODY (JSON)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-register">Copy JSON</button>
+              </div>
+              <pre><code id="json-register">{
+  "username": "archivist",
+  "email": "archivist@pantheon.dev",
+  "password": "StrongPassword123!"
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-post">POST</span>
+                <code class="endpoint-path" id="ep-login">/api/auth/login</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-login">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Authenticate user credentials and issue a signed JWT token.</p>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE REQUEST BODY (JSON)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-login">Copy JSON</button>
+              </div>
+              <pre><code id="json-login">{
+  "email": "reader@pantheon.dev",
+  "password": "ReaderPass123!"
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-post">POST</span>
+                <code class="endpoint-path" id="ep-post-review">/api/works/:id/reviews</code>
+                <span class="auth-badge auth-user">AUTH: USER</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-post-review">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Create or update a rating (<code class="inline-code">1..5</code>) and optional review body with transactional recalculation of <code class="inline-code">average_rating</code> and <code class="inline-code">ratings_count</code> on <code class="inline-code">works</code>.</p>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE REQUEST BODY (JSON)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-post-review">Copy JSON</button>
+              </div>
+              <pre><code id="json-post-review">{
+  "rating": 5,
+  "body": "Masterpiece of psychological realism."
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-put">PUT</span>
+                <code class="endpoint-path" id="ep-put-shelf">/api/works/:id/shelf</code>
+                <span class="auth-badge auth-user">AUTH: USER</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-put-shelf">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Add a work to a shelf (<code class="inline-code">want_to_read</code>, <code class="inline-code">reading</code>, <code class="inline-code">completed</code>) or update its status.</p>
+            <div class="code-well">
+              <div class="code-well-head">
+                <span class="code-well-label">EXAMPLE REQUEST BODY (JSON)</span>
+                <button class="copy-btn" type="button" data-copy-target="json-put-shelf">Copy JSON</button>
+              </div>
+              <pre><code id="json-put-shelf">{
+  "shelf": "reading"
+}</code></pre>
+            </div>
+          </article>
+
+          <article class="endpoint-card">
+            <div class="endpoint-bar">
+              <div class="endpoint-left">
+                <span class="method-badge method-get">GET</span>
+                <code class="endpoint-path" id="ep-get-shelves">/api/users/me/shelves</code>
+                <span class="auth-badge auth-user">AUTH: USER</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="ep-get-shelves">Copy URL</button>
+            </div>
+            <p class="endpoint-desc">Retrieve all personal reading shelves (<code class="inline-code">want_to_read</code>, <code class="inline-code">reading</code>, <code class="inline-code">completed</code>) for the authenticated user.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 05: DEMO CREDENTIALS                                 -->
+      <!-- ============================================================ -->
+      <section class="doc-section" id="credentials">
+        <div class="section-header">
+          <div class="section-header-top">
+            <span class="section-num">05</span>
+            <div class="section-title-stack">
+              <p class="eyebrow">Evaluation &amp; Role-Based Access</p>
+              <h2 class="section-title">Demo Credentials</h2>
+            </div>
+          </div>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="cred-grid">
+          <article class="cred-card">
+            <div class="cred-head">
+              <h3>Standard User</h3>
+              <span class="auth-badge auth-user">AUTH: USER</span>
+            </div>
+            <div class="cred-field">
+              <div class="cred-kv">
+                <span>EMAIL</span>
+                <code id="cred-user-email">reader@pantheon.dev</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="cred-user-email">Copy</button>
+            </div>
+            <div class="cred-field">
+              <div class="cred-kv">
+                <span>PASSWORD</span>
+                <code id="cred-user-pass">ReaderPass123!</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="cred-user-pass">Copy</button>
+            </div>
+            <p class="cred-perms">Rate books, write reviews, manage personal shelves (<code class="inline-code">want_to_read</code>, <code class="inline-code">reading</code>, <code class="inline-code">completed</code>), and submit new edition proposals.</p>
+          </article>
+
+          <article class="cred-card">
+            <div class="cred-head">
+              <h3>Moderator</h3>
+              <span class="auth-badge auth-mod">AUTH: MODERATOR</span>
+            </div>
+            <div class="cred-field">
+              <div class="cred-kv">
+                <span>EMAIL</span>
+                <code id="cred-mod-email">moderator@pantheon.dev</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="cred-mod-email">Copy</button>
+            </div>
+            <div class="cred-field">
+              <div class="cred-kv">
+                <span>PASSWORD</span>
+                <code id="cred-mod-pass">ModPass123!</code>
+              </div>
+              <button class="copy-btn" type="button" data-copy-target="cred-mod-pass">Copy</button>
+            </div>
+            <p class="cred-perms">All standard user permissions plus access to the moderation queue to approve/reject pending editions (<code class="inline-code">status: pending &rarr; approved</code>).</p>
+          </article>
+        </div>
+
+        <div class="cred-table-wrap">
+          <table class="cred-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Email</th>
+                <th>Password</th>
+                <th>Permissions</th>
+                <th>Quick Copy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="auth-badge auth-user">user</span></td>
+                <td><code>reader@pantheon.dev</code></td>
+                <td><code>ReaderPass123!</code></td>
+                <td>Rate books, write reviews, manage personal shelves, and submit new edition proposals.</td>
+                <td><button class="copy-btn" type="button" data-copy-value='{"email":"reader@pantheon.dev","password":"ReaderPass123!"}'>Copy JSON</button></td>
+              </tr>
+              <tr>
+                <td><span class="auth-badge auth-mod">moderator</span></td>
+                <td><code>moderator@pantheon.dev</code></td>
+                <td><code>ModPass123!</code></td>
+                <td>All standard user permissions plus moderation queue approval/rejection (<code class="inline-code">pending &rarr; approved</code>).</td>
+                <td><button class="copy-btn" type="button" data-copy-value='{"email":"moderator@pantheon.dev","password":"ModPass123!"}'>Copy JSON</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <span class="footer-brand">PANTHEON // CANONICAL LITERARY ARCHIVE SPECIFICATION</span>
+      <span class="footer-meta">1 Author &rarr; 1 Canonical Work &rarr; N Localized Editions &middot; PostgreSQL + pgvector</span>
+    </div>
+  </footer>
+
+  <script src="/docs/app.js"></script>
+</body>
+</html>

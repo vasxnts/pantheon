@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 500">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9cdd3"/>
+      <stop offset="100%" stop-color="#aeb4bd"/>
+    </linearGradient>
+    <linearGradient id="navyCover" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#192841"/>
+      <stop offset="65%" stop-color="#111d30"/>
+      <stop offset="100%" stop-color="#0b1320"/>
+    </linearGradient>
+    <filter id="shS" x="-15%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#101824" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect width="360" height="500" fill="url(#bgS)"/>
+  <g filter="url(#shS)">
+    <rect x="48" y="42" width="264" height="416" rx="3" fill="url(#navyCover)"/>
+  </g>
+
+  <!-- Amber distant sun dot -->
+  <circle cx="180" cy="144" r="14" fill="#dca12b"/>
+  <circle cx="180" cy="144" r="24" fill="#dca12b" opacity="0.16"/>
+
+  <!-- Concentric orbital ripples over silent ocean sphere -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="180" cy="276" r="96" stroke="#d8a238" stroke-opacity="0.28" stroke-width="1.2"/>
+    <circle cx="180" cy="276" r="76" stroke="#dce3ee" stroke-opacity="0.22" stroke-width="1.0"/>
+    <circle cx="180" cy="276" r="56" stroke="#d8a238" stroke-opacity="0.55" stroke-width="1.4"/>
+    <circle cx="180" cy="276" r="36" stroke="#e4ebf5" stroke-opacity="0.45" stroke-width="1.1"/>
+  </g>
+  <line x1="68" y1="276" x2="292" y2="276" stroke="#d8a238" stroke-opacity="0.38" stroke-width="1"/>
+  <path d="M84 276 Q132 296 180 276 T276 276" fill="none" stroke="#9db2d1" stroke-opacity="0.35" stroke-width="1.2"/>
+  <path d="M98 308 Q144 326 180 308 T262 308" fill="none" stroke="#9db2d1" stroke-opacity="0.24" stroke-width="1"/>
+  <path d="M116 336 Q152 348 180 336 T244 336" fill="none" stroke="#9db2d1" stroke-opacity="0.16" stroke-width="1"/>
+</svg>

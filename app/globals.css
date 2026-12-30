@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0d0c0b;
+  --foreground: #f2ede6;
+  --surface: #161412;
+  --surface-elevated: #1e1b18;
+  --subtle: #201d1a;
+  --subtle-hover: #2a2622;
+  --rose-tint: #231319;
+  --accent: #b8294a;
+  --accent-hover: #d13558;
+  --accent-soft: #2e151d;
+  --border: #26221e;
+  --border-strong: #39332d;
+  --border-active: #b8294a;
+  --ink-secondary: #c5beb3;
+  --ink-muted: #938b80;
+  --navy: #2a436e;
+  --gold: #e0ad42;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--ink-muted);
+  --color-secondary: var(--ink-secondary);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #39332d transparent;
+  }
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 8, 7, 0.92) 0%,
+      rgba(12, 10, 8, 0.74) 48%,
+      rgba(10, 8, 7, 0.44) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8, 7, 6, 0.95) 0%,
+      rgba(8, 7, 6, 0.38) 58%,
+      rgba(8, 7, 6, 0.14) 100%
+    );
+}
