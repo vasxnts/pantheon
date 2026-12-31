@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Blood Meridian cover">
+  <defs>
+    <linearGradient id="bm-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e2316"/>
+      <stop offset="56%" stop-color="#6b3420"/>
+      <stop offset="100%" stop-color="#2b140d"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#bm-sky)"/>
+  <circle cx="290" cy="390" r="68" fill="#d99a6c" opacity="0.24"/>
+  <path d="M0 430 L65 398 L138 418 L215 376 L292 406 L345 385 L400 412 L400 600 L0 600 Z" fill="#200f09"/>
+  <path d="M0 475 L110 452 L240 468 L340 448 L400 462 L400 600 L0 600 Z" fill="#130906"/>
+  <line x1="40" y1="56" x2="360" y2="56" stroke="#f0dfd0" stroke-opacity="0.28"/>
+  <line x1="40" y1="544" x2="360" y2="544" stroke="#f0dfd0" stroke-opacity="0.22"/>
+  <text x="40" y="92" fill="#f0dfd0" font-family="Lato, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="0.04em" opacity="0.88">Cormac McCarthy</text>
+  <text x="40" y="182" fill="#f7ede3" font-family="Lato, system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="-0.03em">Blood</text>
+  <text x="40" y="242" fill="#f7ede3" font-family="Lato, system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="-0.03em">Meridian</text>
+  <text x="40" y="280" fill="#e6c3ab" font-family="Lato, system-ui, sans-serif" font-size="16" font-weight="400" opacity="0.85">or The Evening Redness in the West</text>
+  <text x="40" y="524" fill="#d9c3b2" font-family="Lato, system-ui, sans-serif" font-size="14" font-weight="700" opacity="0.72">1985</text>
+</svg>

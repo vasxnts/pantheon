@@ -1,30 +1,27 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { INITIAL_READLIST, WORKS, getWorkById } from "@/app/data/catalog";
-import AuthModal from "./AuthModal";
-import BroadsheetLedger from "./BroadsheetLedger";
-import HeroShowcase from "./HeroShowcase";
-import PopularAuthors from "./PopularAuthors";
-import TopNav from "./TopNav";
-import TopPicksCarousel from "./TopPicksCarousel";
+import {
+  INITIAL_READLIST,
+  USER_RATINGS,
+  WORKS,
+  getWorkById,
+} from "@/app/data/catalog";
+import CanonicalIndex from "./CanonicalIndex";
+import CuratedDirectory from "./CuratedDirectory";
+import SidebarRail from "./SidebarRail";
+import SpineShelfStage from "./SpineShelfStage";
 import WorkModal from "./WorkModal";
 
-const FOOTER_LINKS = [
-  { label: "Browse", href: "#shelf" },
-  { label: "Top 250", href: "#broadsheet" },
-  { label: "Authors", href: "#authors" },
-  { label: "About", href: "#discover" },
-  { label: "Archive catalog", href: "#notes" },
-] as const;
+const MEAN_SCORE = (
+  USER_RATINGS.reduce((sum, entry) => sum + entry.score, 0) /
+  USER_RATINGS.length
+).toFixed(2);
 
 export default function PantheonHome() {
-  const [featuredId, setFeaturedId] = useState("dune");
+  const [selectedId, setSelectedId] = useState("dune");
   const [readlistIds, setReadlistIds] = useState<string[]>(INITIAL_READLIST);
-  const [starredIds, setStarredIds] = useState<Set<string>>(() => new Set());
   const [activeWorkId, setActiveWorkId] = useState<string | null>(null);
-  const [isSignedIn, setIsSignedIn] = useState(true);
-  const [authMode, setAuthMode] = useState<"login" | "signup" | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -49,104 +46,76 @@ export default function PantheonHome() {
           showToast(`Removed “${work.title}” from readlist`);
           return prev.filter((id) => id !== workId);
         }
-        showToast(`Saved “${work.title}” to readlist`);
+        showToast(`Added “${work.title}” to readlist`);
         return [workId, ...prev];
       });
     },
     [showToast]
   );
 
-  const handleToggleStar = useCallback(
-    (workId: string) => {
-      const work = getWorkById(workId);
-      if (!work) return;
-      setStarredIds((prev) => {
-        const next = new Set(prev);
-        if (next.has(workId)) {
-          next.delete(workId);
-          showToast("Removed rating mark");
-        } else {
-          next.add(workId);
-          showToast(`Marked “${work.title}”`);
-        }
-        return next;
-      });
-    },
-    [showToast]
-  );
-
-  const featuredWork = getWorkById(featuredId) ?? WORKS[0];
+  const selectedWork = getWorkById(selectedId) ?? WORKS[0];
   const activeWork = activeWorkId ? (getWorkById(activeWorkId) ?? null) : null;
 
   return (
-    <div id="top" className="min-h-screen bg-[#F3EFE6] text-[#121211]">
-      <TopNav
-        readlistCount={readlistIds.length}
-        isSignedIn={isSignedIn}
+    <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-[#0B0C0E] text-[#F4F4F2] lg:flex-row">
+      <SidebarRail
+        readlistIds={readlistIds}
+        meanScore={MEAN_SCORE}
+        onSelectWork={setSelectedId}
         onOpenWork={setActiveWorkId}
-        onOpenAuth={setAuthMode}
-        onSignOut={() => {
-          setIsSignedIn(false);
-          showToast("Signed out");
-        }}
       />
 
-      <main className="pb-16">
-        <HeroShowcase
-          featuredWork={featuredWork}
-          isInReadlist={readlistIds.includes(featuredWork.id)}
-          onSelectWork={setFeaturedId}
-          onOpenWork={setActiveWorkId}
-          onToggleReadlist={handleToggleReadlist}
-        />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <main className="flex-1">
+          <SpineShelfStage
+            selectedWork={selectedWork}
+            isInReadlist={readlistIds.includes(selectedWork.id)}
+            onSelectWork={setSelectedId}
+            onOpenWork={setActiveWorkId}
+            onToggleReadlist={handleToggleReadlist}
+          />
 
-        <TopPicksCarousel
-          readlistIds={readlistIds}
-          starredIds={starredIds}
-          onOpenWork={setActiveWorkId}
-          onToggleReadlist={handleToggleReadlist}
-          onToggleStar={handleToggleStar}
-        />
-
-        <PopularAuthors />
-
-        <BroadsheetLedger
-          isSignedIn={isSignedIn}
-          readlistIds={readlistIds}
-          onOpenWork={setActiveWorkId}
-          onRequestSignIn={() => setAuthMode("login")}
-        />
-      </main>
-
-      <footer className="border-t-2 border-[#121211] bg-[#F3EFE6]">
-        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-start justify-between gap-5 px-6 py-8 md:flex-row md:items-center lg:px-10">
-          <p className="text-[13px] text-[#635E55]">
-            <span className="font-black tracking-[-0.02em] text-[#121211]">
-              Pantheon
-            </span>{" "}
-            &mdash; One canonical work, every edition.
-          </p>
-
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2"
+          <section
+            aria-label="Canonical index and curated directory"
+            className="grid w-full grid-cols-1 xl:grid-cols-12"
           >
-            {FOOTER_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-[13px] text-[#635E55] transition-colors hover:text-[#121211]"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+            <CanonicalIndex
+              selectedId={selectedWork.id}
+              readlistIds={readlistIds}
+              onSelectWork={setSelectedId}
+              onOpenWork={setActiveWorkId}
+              onToggleReadlist={handleToggleReadlist}
+            />
 
-          <span className="text-[12.5px] text-[#635E55] tabular-nums">
-            &copy; 2026 Pantheon
-          </span>
-        </div>
-      </footer>
+            <CuratedDirectory
+              onSelectWork={setSelectedId}
+              onOpenWork={setActiveWorkId}
+            />
+          </section>
+        </main>
+
+        <footer className="flex flex-col items-start justify-between gap-2 border-t border-white/[0.08] px-6 py-5 text-xs text-[#8B909A] sm:flex-row sm:items-center lg:px-8">
+          <p>Pantheon &mdash; One canonical work, every edition.</p>
+          <p className="tabular-nums">
+            <a href="#canonical-index" className="hover:text-[#F4F4F2]">
+              Browse
+            </a>{" "}
+            &middot;{" "}
+            <a href="#canonical-index" className="hover:text-[#F4F4F2]">
+              Top 250
+            </a>{" "}
+            &middot;{" "}
+            <a href="#authors" className="hover:text-[#F4F4F2]">
+              Authors
+            </a>{" "}
+            &middot;{" "}
+            <a href="#shelf-stage" className="hover:text-[#F4F4F2]">
+              About
+            </a>{" "}
+            &middot; &copy; 2026
+          </p>
+        </footer>
+      </div>
 
       <WorkModal
         work={activeWork}
@@ -155,21 +124,11 @@ export default function PantheonHome() {
         onToggleReadlist={handleToggleReadlist}
       />
 
-      <AuthModal
-        mode={authMode}
-        onClose={() => setAuthMode(null)}
-        onSubmit={() => {
-          setIsSignedIn(true);
-          setAuthMode(null);
-          showToast("Signed in");
-        }}
-      />
-
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-[2px] bg-[#121211] px-4 py-2 text-[12.5px] font-bold text-[#F3EFE6]"
+          className="fixed right-6 bottom-6 z-[60] rounded-[4px] border border-white/[0.15] bg-[#16191F] px-4 py-2 text-xs font-bold text-[#F4F4F2]"
         >
           {toast}
         </div>

@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3efe6;
-  --vellum: #eae4d6;
-  --ink: #121211;
-  --graphite: #635e55;
-  --rule: rgba(18, 18, 17, 0.14);
-  --rule-subtle: rgba(18, 18, 17, 0.1);
-  --vermilion: #b83227;
-  color-scheme: light;
+  --bg: #0b0c0e;
+  --sidebar: #0f1115;
+  --panel: #111317;
+  --panel-elevated: #16191f;
+  --input: #171a21;
+  --ink: #f4f4f2;
+  --muted: #8b909a;
+  --rule: rgba(255, 255, 255, 0.08);
+  --rule-subtle: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--paper);
+  --color-background: var(--bg);
   --color-foreground: var(--ink);
-  --color-surface: var(--vellum);
-  --color-muted: var(--graphite);
-  --color-accent: var(--vermilion);
+  --color-surface: var(--panel);
+  --color-surface-elevated: var(--panel-elevated);
+  --color-muted: var(--muted);
   --color-rule: var(--rule);
 
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
@@ -26,14 +28,13 @@
 
 @layer base {
   html {
-    overflow-x: clip;
-    scroll-padding-top: 76px;
-    background: var(--paper);
+    overflow-x: hidden;
+    background: var(--bg);
   }
 
   body {
-    overflow-x: clip;
-    background: var(--paper);
+    overflow-x: hidden;
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -50,40 +51,29 @@
   }
 
   ::selection {
-    background: #121211;
-    color: #f3efe6;
+    background: #f4f4f2;
+    color: #0b0c0e;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(18, 18, 17, 0.24) transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
   }
 }
 
-/* Tactile physical hardcover spine crease sheen */
-.book-spine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
+/* Tactile matte cloth book spine lighting */
+.spine-lighting {
+  background-image: linear-gradient(
     90deg,
-    rgba(18, 18, 17, 0.22) 0%,
-    rgba(255, 255, 255, 0.18) 3%,
-    rgba(18, 18, 17, 0.1) 6%,
-    transparent 12%,
-    transparent 96%,
-    rgba(18, 18, 17, 0.08) 100%
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.03) 20%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, 0.22) 86%,
+    rgba(0, 0, 0, 0.42) 100%
   );
 }
 
-/* Subtle grounded contact shadow beneath upright books on the shelf line */
-.shelf-book-shadow {
-  box-shadow:
-    0 1px 0 rgba(18, 18, 17, 0.45),
-    6px 10px 16px -8px rgba(18, 18, 17, 0.28);
-}
-
-.artifact-book-shadow {
-  box-shadow: 12px 18px 32px rgba(18, 18, 17, 0.22);
+.spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }

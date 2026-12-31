@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="The Master and Margarita cover">
+  <rect width="400" height="600" fill="#213b34"/>
+  <circle cx="200" cy="408" r="102" fill="none" stroke="#e4eadb" stroke-opacity="0.22"/>
+  <circle cx="200" cy="408" r="74" fill="#162823" stroke="#e4eadb" stroke-opacity="0.18"/>
+  <circle cx="200" cy="408" r="14" fill="#d9a45b" opacity="0.85"/>
+  <line x1="48" y1="56" x2="352" y2="56" stroke="#e4eadb" stroke-opacity="0.24"/>
+  <text x="48" y="92" fill="#d6e2d5" font-family="Lato, system-ui, sans-serif" font-size="17" font-weight="700" opacity="0.9">Mikhail Bulgakov</text>
+  <text x="48" y="160" fill="#f3f5ec" font-family="Lato, system-ui, sans-serif" font-size="44" font-weight="900" letter-spacing="-0.03em">The Master</text>
+  <text x="48" y="206" fill="#f3f5ec" font-family="Lato, system-ui, sans-serif" font-size="34" font-weight="400" font-style="italic" opacity="0.85">and</text>
+  <text x="48" y="256" fill="#f3f5ec" font-family="Lato, system-ui, sans-serif" font-size="46" font-weight="900" letter-spacing="-0.03em">Margarita</text>
+  <text x="48" y="544" fill="#d6e2d5" font-family="Lato, system-ui, sans-serif" font-size="14" font-weight="700" opacity="0.72">1967</text>
+</svg>
