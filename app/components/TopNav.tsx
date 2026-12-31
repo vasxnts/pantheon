@@ -16,7 +16,7 @@ interface TopNavProps {
 const NAV_ITEMS = [
   { id: "discover", label: "Discover", href: "#discover" },
   { id: "browse", label: "Browse", href: "#top-picks" },
-  { id: "top-250", label: "Top 250", href: "#ratings" },
+  { id: "top-250", label: "Top 250", href: "#library" },
   { id: "authors", label: "Authors", href: "#authors" },
   { id: "lists", label: "Lists", href: "#community" },
 ] as const;
@@ -93,9 +93,9 @@ export default function TopNav({
     matches.length > 0 ? Math.min(activeResult, matches.length - 1) : 0;
 
   return (
-    <header className="sticky top-0 z-50 h-16 w-full border-b border-white/[0.08] bg-[#0C0D10]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-4 px-6">
-        {/* Left: Emblem + Wordmark + Flat Navigation */}
+    <header className="sticky top-0 z-50 h-16 w-full border-b border-white/[0.08] bg-[#0F1012]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-full w-full max-w-[1520px] items-center justify-between gap-4 px-6 lg:px-10">
+        {/* Left: Frameless Emblem + Wordmark + Flat Navigation */}
         <div className="flex h-full min-w-0 items-center gap-8">
           <a
             href="#top"
@@ -104,7 +104,7 @@ export default function TopNav({
             aria-label="Pantheon home"
           >
             <PantheonLogo size={28} />
-            <span className="text-[15px] font-black tracking-[0.18em] text-[#F3F1EC] uppercase">
+            <span className="text-[15px] font-black tracking-[0.18em] text-[#ECE6D8] uppercase">
               Pantheon
             </span>
           </a>
@@ -130,7 +130,7 @@ export default function TopNav({
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute right-0 -bottom-[1px] left-0 h-[2px] bg-[#D4A853]"
+                      className="absolute right-0 -bottom-[1px] left-0 h-[2px] bg-[#C87D55]"
                     />
                   )}
                 </a>
@@ -185,7 +185,7 @@ export default function TopNav({
               role="combobox"
               aria-controls="search-results"
               aria-expanded={showResults}
-              className="h-9 w-full rounded-md border border-white/10 bg-[#15181E] pr-9 pl-9 text-[13px] text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#D4A853] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-9 w-full rounded-md border border-white/10 bg-[#16181C] pr-9 pl-9 text-[13px] text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#C87D55] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query ? (
               <button
@@ -213,7 +213,7 @@ export default function TopNav({
               <div
                 id="search-results"
                 role="listbox"
-                className="absolute top-[calc(100%+6px)] right-0 left-0 z-50 max-h-[340px] overflow-y-auto rounded-md border border-white/12 bg-[#13151A] p-1"
+                className="absolute top-[calc(100%+6px)] right-0 left-0 z-50 max-h-[340px] overflow-y-auto rounded-md border border-white/12 bg-[#16181C] p-1"
               >
                 {matches.length === 0 ? (
                   <p className="px-3 py-4 text-center text-[12px] text-[#8E929B]">
@@ -234,7 +234,7 @@ export default function TopNav({
                           setSearchOpen(false);
                         }}
                         className={`flex w-full items-center gap-3 rounded-[4px] px-2.5 py-2 text-left transition-colors ${
-                          selected ? "bg-[#191C22]" : "hover:bg-[#191C22]"
+                          selected ? "bg-[#1D2026]" : "hover:bg-[#1D2026]"
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -251,7 +251,7 @@ export default function TopNav({
                             {w.author} &middot; {w.year}
                           </span>
                         </span>
-                        <span className="shrink-0 text-[11.5px] font-bold text-[#D4A853] tabular-nums">
+                        <span className="shrink-0 text-[11.5px] font-bold text-[#C87D55] tabular-nums">
                           ★ {w.rating.toFixed(2)}
                         </span>
                       </button>
@@ -265,16 +265,16 @@ export default function TopNav({
           {isSignedIn ? (
             <div className="flex shrink-0 items-center gap-3">
               <a
-                href="#readlist"
-                className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] font-bold text-[#C8CBD2] transition-colors hover:bg-[#191C22] hover:text-[#F3F1EC]"
+                href="#library"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] font-bold text-[#C8CBD2] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
                 aria-label={`Readlist, ${readlistCount} saved works`}
               >
                 <Bookmark
-                  className="h-3.5 w-3.5 text-[#D4A853]"
+                  className="h-3.5 w-3.5 text-[#C87D55]"
                   aria-hidden="true"
                 />
                 <span className="hidden sm:inline">Readlist</span>
-                <span className="rounded bg-[#2A2E37] px-1.5 py-0.5 text-[11px] font-bold text-[#F3F1EC] tabular-nums">
+                <span className="rounded bg-[#262A32] px-1.5 py-0.5 text-[11px] font-bold text-[#ECE6D8] tabular-nums">
                   {readlistCount}
                 </span>
               </a>
@@ -286,9 +286,9 @@ export default function TopNav({
                   aria-expanded={menuOpen}
                   aria-haspopup="menu"
                   aria-label="Account menu"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/10 bg-[#13151A] px-2 text-[12px] font-bold text-[#F3F1EC] transition-colors hover:border-white/25 hover:bg-[#191C22]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/15 bg-[#1D2026] px-2 text-[12px] font-bold text-[#ECE6D8] transition-colors hover:border-white/30"
                 >
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[#D4A853] text-[10.5px] font-black text-[#0C0D10]">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[#16181C] text-[10.5px] font-black text-[#ECE6D8] ring-1 ring-white/15">
                     TV
                   </span>
                   <ChevronDown
@@ -300,7 +300,7 @@ export default function TopNav({
                 {menuOpen && (
                   <div
                     role="menu"
-                    className="absolute top-[calc(100%+6px)] right-0 z-50 w-48 rounded-md border border-white/12 bg-[#13151A] p-1"
+                    className="absolute top-[calc(100%+6px)] right-0 z-50 w-48 rounded-md border border-white/12 bg-[#16181C] p-1"
                   >
                     <div className="border-b border-white/[0.06] px-3 py-2">
                       <p className="text-[12.5px] font-bold text-[#F3F1EC]">
@@ -311,10 +311,10 @@ export default function TopNav({
                       </p>
                     </div>
                     <a
-                      href="#readlist"
+                      href="#library"
                       role="menuitem"
                       onClick={() => setMenuOpen(false)}
-                      className="mt-1 flex items-center justify-between rounded-[4px] px-3 py-2 text-[12.5px] text-[#C8CBD2] transition-colors hover:bg-[#191C22] hover:text-[#F3F1EC]"
+                      className="mt-1 flex items-center justify-between rounded-[4px] px-3 py-2 text-[12.5px] text-[#C8CBD2] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
                     >
                       <span>Your readlist</span>
                       <span className="text-[11px] text-[#8E929B] tabular-nums">
@@ -325,7 +325,7 @@ export default function TopNav({
                       href="#ratings"
                       role="menuitem"
                       onClick={() => setMenuOpen(false)}
-                      className="block rounded-[4px] px-3 py-2 text-[12.5px] text-[#C8CBD2] transition-colors hover:bg-[#191C22] hover:text-[#F3F1EC]"
+                      className="block rounded-[4px] px-3 py-2 text-[12.5px] text-[#C8CBD2] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
                     >
                       Your ratings
                     </a>
@@ -336,7 +336,7 @@ export default function TopNav({
                         setMenuOpen(false);
                         onSignOut();
                       }}
-                      className="mt-1 flex w-full items-center gap-2 border-t border-white/[0.06] rounded-[4px] px-3 py-2 text-left text-[12.5px] text-[#8E929B] transition-colors hover:bg-[#191C22] hover:text-[#F3F1EC]"
+                      className="mt-1 flex w-full items-center gap-2 rounded-[4px] border-t border-white/[0.06] px-3 py-2 text-left text-[12.5px] text-[#8E929B] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
                     >
                       <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Sign out</span>
@@ -350,14 +350,14 @@ export default function TopNav({
               <button
                 type="button"
                 onClick={() => onOpenAuth("login")}
-                className="inline-flex h-9 items-center justify-center rounded-md border border-white/10 px-3.5 text-[12.5px] font-bold text-[#F3F1EC] transition-colors hover:border-white/25 hover:bg-[#191C22]"
+                className="inline-flex h-9 items-center justify-center rounded-md border border-white/15 px-3.5 text-[12.5px] font-bold text-[#F3F1EC] transition-colors hover:bg-white/5"
               >
                 Log in
               </button>
               <button
                 type="button"
                 onClick={() => onOpenAuth("signup")}
-                className="inline-flex h-9 items-center justify-center rounded-md bg-[#D4A853] px-3.5 text-[12.5px] font-bold text-[#0C0D10] transition-colors hover:bg-[#E2B969]"
+                className="inline-flex h-9 items-center justify-center rounded-md bg-[#ECE6D8] px-3.5 text-[12.5px] font-bold text-[#0F1012] transition-colors hover:bg-[#F5F1E8]"
               >
                 Sign up
               </button>

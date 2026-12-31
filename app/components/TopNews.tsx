@@ -17,8 +17,9 @@ export default function TopNews({ onOpenWork }: TopNewsProps) {
       <SectionHeader
         id="community-heading"
         title="Recent Community Reviews"
-        showChevron
-        meta="Notes across editions"
+        label="Notes across editions"
+        actionLabel="View all"
+        actionHref="#community"
       />
 
       <div className="grid grid-cols-1 divide-y divide-white/[0.08] md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -28,10 +29,10 @@ export default function TopNews({ onOpenWork }: TopNewsProps) {
 
           const padClass =
             index === 0
-              ? "pb-6 md:pb-1 md:pr-7"
+              ? "pb-6 md:pb-1 md:pr-8"
               : index === 1
-                ? "py-6 md:py-0 md:px-7"
-                : "pt-6 md:pt-0 md:pl-7";
+                ? "py-6 md:py-0 md:px-8"
+                : "pt-6 md:pt-0 md:pl-8";
 
           return (
             <article key={review.id} className={`flex flex-col ${padClass}`}>
@@ -40,7 +41,7 @@ export default function TopNews({ onOpenWork }: TopNewsProps) {
                   type="button"
                   onClick={() => onOpenWork(work.id)}
                   aria-label={`Open ${work.title}`}
-                  className="w-12 shrink-0 overflow-hidden rounded-[3px] bg-[#191C22] ring-1 ring-inset ring-white/10"
+                  className="w-12 shrink-0 overflow-hidden rounded-[3px] bg-[#1D2026] ring-1 ring-inset ring-white/10"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -54,7 +55,7 @@ export default function TopNews({ onOpenWork }: TopNewsProps) {
                   <button
                     type="button"
                     onClick={() => onOpenWork(work.id)}
-                    className="block truncate text-left text-[14.5px] font-bold leading-snug text-[#F3F1EC] transition-colors hover:text-[#D4A853]"
+                    className="block truncate text-left text-[14.5px] font-bold leading-snug text-[#F3F1EC] transition-colors hover:text-[#ECE6D8]"
                   >
                     {work.title}
                   </button>
@@ -62,7 +63,7 @@ export default function TopNews({ onOpenWork }: TopNewsProps) {
                     {review.edition}
                   </p>
                   <p className="mt-1.5 flex items-center gap-2 text-[11.5px] font-bold tabular-nums">
-                    <span className="text-[#D4A853]">
+                    <span className="text-[#C87D55]">
                       ★ {review.score.toFixed(1)}
                     </span>
                     <span className="text-white/20" aria-hidden="true">
@@ -78,7 +79,7 @@ export default function TopNews({ onOpenWork }: TopNewsProps) {
               </blockquote>
 
               <div className="mt-4 flex items-center gap-2.5">
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2A2E37] text-[10px] font-bold text-[#F3F1EC] ring-1 ring-white/10">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1D2026] text-[10px] font-bold text-[#ECE6D8] ring-1 ring-white/15">
                   {review.initials}
                 </span>
                 <span className="truncate text-[12px] font-bold text-[#F3F1EC]">

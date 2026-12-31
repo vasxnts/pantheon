@@ -12,6 +12,9 @@ export interface Work {
   year: number;
   pages: number;
   rating: number;
+  ratingsCount?: string;
+  editionCount?: number;
+  editionChips?: string[];
   genre: string;
   cover: string;
   fallback: string;
@@ -58,6 +61,9 @@ export const WORKS: Work[] = [
     year: 1880,
     pages: 796,
     rating: 4.94,
+    ratingsCount: "14.2k ratings",
+    editionCount: 42,
+    editionChips: ["RU 1880 (Orig)", "EN (Pevear)", "PL", "DE", "FR"],
     genre: "Philosophical novel",
     cover: "/assets/covers/brothers-karamazov.jpg",
     fallback: "/assets/covers/brothers-karamazov.jpg",
@@ -79,6 +85,9 @@ export const WORKS: Work[] = [
     year: 1961,
     pages: 204,
     rating: 4.79,
+    ratingsCount: "8.6k ratings",
+    editionCount: 28,
+    editionChips: ["PL 1961 (Orig)", "EN (Johnston)", "DE", "FR", "JP"],
     genre: "Philosophical sci-fi",
     cover: "/assets/covers/solaris.jpg",
     fallback: "/assets/covers/solaris.svg",
@@ -100,6 +109,9 @@ export const WORKS: Work[] = [
     year: 1965,
     pages: 658,
     rating: 4.88,
+    ratingsCount: "19.8k ratings",
+    editionCount: 36,
+    editionChips: ["EN 1965 (Orig)", "EN (Ace 50th)", "FR", "ES", "DE"],
     genre: "Epic science fiction",
     cover: "/assets/covers/dune.jpg",
     fallback: "/assets/covers/dune.jpg",
@@ -121,6 +133,9 @@ export const WORKS: Work[] = [
     year: 2001,
     pages: 315,
     rating: 4.84,
+    ratingsCount: "6.4k ratings",
+    editionCount: 19,
+    editionChips: ["DE 2001 (Orig)", "EN (Bell)", "FR", "IT", "PL"],
     genre: "Historical fiction",
     cover: "/assets/covers/austerlitz.jpg",
     fallback: "/assets/covers/austerlitz.svg",

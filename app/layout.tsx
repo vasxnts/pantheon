@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0C0D10",
+  themeColor: "#0F1012",
 };
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${lato.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#0C0D10] font-sans text-[#F3F1EC] antialiased">
+      <body className="min-h-screen bg-[#0F1012] font-sans text-[#F3F1EC] antialiased">
         {children}
       </body>
     </html>

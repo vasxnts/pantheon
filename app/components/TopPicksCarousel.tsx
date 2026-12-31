@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { Bookmark, Check, Plus, Star } from "lucide-react";
+import { Check, Plus, Star } from "lucide-react";
 import { PICKS_ORDER, getWorkById, type Work } from "@/app/data/catalog";
 import SectionHeader from "./SectionHeader";
 import { useVisibleCount } from "./useVisibleCount";
@@ -25,7 +25,7 @@ export default function TopPicksCarousel({
   onToggleReadlist,
   onToggleStar,
 }: TopPicksCarouselProps) {
-  const visibleCount = useVisibleCount({ base: 2, sm: 3, md: 4, lg: 6 });
+  const visibleCount = useVisibleCount({ base: 2, sm: 3, md: 4, lg: 7 });
   const [startIndex, setStartIndex] = useState(0);
 
   const items = useMemo<Work[]>(
@@ -65,115 +65,98 @@ export default function TopPicksCarousel({
       <SectionHeader
         id="picks-heading"
         title="Top Picks for You"
-        showChevron
-        meta={`Curated for your shelf · ${total} works`}
+        label={`Curated · ${total} works`}
         onPrev={handlePrev}
         onNext={handleNext}
         prevLabel="Previous picks"
         nextLabel="Next picks"
       />
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
         {visibleItems.map((work) => {
           const inList = readlistIds.includes(work.id);
           const isStarred = starredIds.has(work.id);
 
           return (
             <article key={work.id} className="group flex min-w-0 flex-col">
-              {/* Full-bleed book poster with top-right bookmark ribbon */}
-              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[3px] bg-[#191C22] ring-1 ring-inset ring-white/10">
-                <button
-                  type="button"
-                  onClick={() => onOpenWork(work.id)}
-                  aria-label={`Open ${work.title}`}
-                  className="block h-full w-full focus:outline-none"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={work.cover}
-                    alt={`${work.title} cover`}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                </button>
+              {/* 100% Untouched Book Cover */}
+              <button
+                type="button"
+                onClick={() => onOpenWork(work.id)}
+                aria-label={`Open ${work.title}`}
+                className="block aspect-[2/3] w-full overflow-hidden rounded-[3px] bg-[#1D2026] ring-1 ring-white/10 focus:outline-none"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={work.cover}
+                  alt={`${work.title} cover`}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </button>
 
-                {/* IMDb-style quick-add bookmark ribbon (top-right) */}
-                <button
-                  type="button"
-                  onClick={() => onToggleReadlist(work.id)}
-                  aria-label={
-                    inList
-                      ? `Remove ${work.title} from readlist`
-                      : `Add ${work.title} to readlist`
-                  }
-                  aria-pressed={inList}
-                  title={inList ? "In readlist" : "Add to readlist"}
-                  className={`absolute top-0 right-1.5 flex h-9 w-7 items-start justify-center pt-1.5 transition-colors ${
-                    inList
-                      ? "text-[#D4A853]"
-                      : "text-[#0C0D10]/85 hover:text-[#191C22]"
-                  }`}
-                >
-                  <Bookmark
-                    className={`absolute inset-0 h-9 w-7 ${
-                      inList
-                        ? "fill-[#D4A853] stroke-[#0C0D10]/40"
-                        : "fill-[#0C0D10]/72 stroke-white/30"
-                    }`}
-                    strokeWidth={1.3}
-                    aria-hidden="true"
-                  />
-                  {inList ? (
-                    <Check
-                      className="relative z-10 mt-0.5 h-3.5 w-3.5 stroke-[2.6] text-[#0C0D10]"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <Plus
-                      className="relative z-10 mt-0.5 h-3.5 w-3.5 stroke-[2.4] text-[#F3F1EC]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              </div>
-
-              {/* Clean metadata directly beneath cover (no outer card box) */}
+              {/* Compact Metadata & Action Icons Below Cover */}
               <div className="mt-2.5 flex flex-col">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#F3F1EC] tabular-nums">
-                    <span className="text-[#D4A853]" aria-hidden="true">
+                    <span className="text-[#C87D55]" aria-hidden="true">
                       ★
                     </span>
                     <span>{work.rating.toFixed(2)}</span>
                   </span>
 
-                  <button
-                    type="button"
-                    onClick={() => onToggleStar(work.id)}
-                    aria-label={
-                      isStarred ? `Remove rating star on ${work.title}` : `Rate ${work.title}`
-                    }
-                    aria-pressed={isStarred}
-                    className={`inline-flex items-center gap-1 text-[11px] font-bold transition-colors ${
-                      isStarred
-                        ? "text-[#D4A853]"
-                        : "text-[#8E929B] hover:text-[#F3F1EC]"
-                    }`}
-                  >
-                    <Star
-                      className="h-3.5 w-3.5"
-                      fill={isStarred ? "currentColor" : "none"}
-                      strokeWidth={1.9}
-                    />
-                    <span className={isStarred ? "opacity-100" : "opacity-0 transition-opacity group-hover:opacity-100"}>
-                      {isStarred ? "Saved" : "Rate"}
-                    </span>
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onToggleReadlist(work.id)}
+                      aria-label={
+                        inList
+                          ? `Remove ${work.title} from readlist`
+                          : `Add ${work.title} to readlist`
+                      }
+                      aria-pressed={inList}
+                      title={inList ? "In readlist" : "Add to readlist"}
+                      className={`inline-flex h-6 w-6 items-center justify-center rounded transition-colors ${
+                        inList
+                          ? "bg-[#262A32] text-[#ECE6D8]"
+                          : "text-[#8E929B] hover:bg-white/[0.06] hover:text-[#ECE6D8]"
+                      }`}
+                    >
+                      {inList ? (
+                        <Check className="h-3.5 w-3.5 text-[#C87D55]" strokeWidth={2.5} />
+                      ) : (
+                        <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onToggleStar(work.id)}
+                      aria-label={
+                        isStarred
+                          ? `Remove rating star on ${work.title}`
+                          : `Rate ${work.title}`
+                      }
+                      aria-pressed={isStarred}
+                      title={isStarred ? "Starred" : "Rate"}
+                      className={`inline-flex h-6 w-6 items-center justify-center rounded transition-colors ${
+                        isStarred
+                          ? "text-[#C87D55]"
+                          : "text-[#8E929B] hover:bg-white/[0.06] hover:text-[#ECE6D8]"
+                      }`}
+                    >
+                      <Star
+                        className="h-3.5 w-3.5"
+                        fill={isStarred ? "currentColor" : "none"}
+                        strokeWidth={1.9}
+                      />
+                    </button>
+                  </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => onOpenWork(work.id)}
-                  className="mt-1 truncate text-left text-[14px] font-bold leading-snug text-[#F3F1EC] transition-colors hover:text-[#D4A853]"
+                  className="mt-1 truncate text-left text-[13.5px] font-bold leading-snug text-[#F3F1EC] transition-colors hover:text-[#ECE6D8]"
                 >
                   {work.title}
                 </button>
@@ -185,6 +168,7 @@ export default function TopPicksCarousel({
           );
         })}
       </div>
+
     </section>
   );
 }

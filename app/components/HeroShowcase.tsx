@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Bookmark, Check, Plus } from "lucide-react";
+import { Check, Plus } from "lucide-react";
 import { WORKS, type Work } from "@/app/data/catalog";
 
 interface HeroShowcaseProps {
@@ -13,7 +13,7 @@ interface HeroShowcaseProps {
   onToggleReadlist: (workId: string) => void;
 }
 
-const POPULAR_WORKS = WORKS.filter((w) => w.popularRank !== undefined).sort(
+const FEATURED_SET = WORKS.filter((w) => w.popularRank !== undefined).sort(
   (a, b) => (a.popularRank ?? 99) - (b.popularRank ?? 99)
 );
 
@@ -27,7 +27,7 @@ export default function HeroShowcase({
   onToggleReadlist,
 }: HeroShowcaseProps) {
   useEffect(() => {
-    POPULAR_WORKS.forEach((work) => {
+    FEATURED_SET.forEach((work) => {
       if (!work.backdrop) return;
       const img = new Image();
       img.src = work.backdrop;
@@ -35,15 +35,18 @@ export default function HeroShowcase({
   }, []);
 
   const backdropSrc = featuredWork.backdrop ?? "/assets/hero-library.jpg";
+  const editionCount = featuredWork.editionCount ?? featuredWork.editions.length;
+  const editionChips =
+    featuredWork.editionChips ?? featuredWork.editions.map((e) => e.lang);
 
   return (
     <section
       id="discover"
-      aria-label="Featured work and popular chart"
-      className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12"
+      aria-label="Canonical spotlight"
+      className="overflow-hidden rounded-lg border border-white/[0.08] bg-[#14161A]"
     >
-      {/* Left 8 Columns: Editorial Hero Showcase */}
-      <article className="relative flex min-h-[420px] items-center overflow-hidden rounded-lg border border-white/[0.08] bg-[#13151A] lg:col-span-8 lg:h-[456px]">
+      {/* Main Widescreen Stage */}
+      <div className="relative flex min-h-[390px] items-center overflow-hidden lg:min-h-[420px]">
         <AnimatePresence mode="sync" initial={false}>
           <motion.img
             key={backdropSrc}
@@ -58,14 +61,14 @@ export default function HeroShowcase({
           />
         </AnimatePresence>
 
-        {/* Rich cinematic scrim gradient: dark left to transparent right */}
+        {/* Smooth editorial horizontal scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0C0D10] via-[#0C0D10]/78 to-[#0C0D10]/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111215] via-[#111215]/85 to-[#111215]/40"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0D10]/85 via-transparent to-[#0C0D10]/30"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111215]/80 via-transparent to-[#111215]/25"
         />
 
         <AnimatePresence mode="wait" initial={false}>
@@ -75,13 +78,14 @@ export default function HeroShowcase({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-            className="relative z-10 flex w-full flex-col items-start gap-6 px-7 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-9"
+            className="relative z-10 flex w-full flex-col items-start gap-7 px-7 py-9 sm:flex-row sm:items-center sm:gap-10 sm:px-10 lg:px-12 lg:py-11"
           >
+            {/* Full-bleed Book Cover */}
             <button
               type="button"
               onClick={() => onOpenWork(featuredWork.id)}
               aria-label={`Open ${featuredWork.title}`}
-              className="w-[152px] shrink-0 overflow-hidden rounded-[3px] bg-[#191C22] ring-1 ring-inset ring-white/10 shadow-[0_18px_36px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:scale-[1.015] sm:w-[192px]"
+              className="w-[168px] shrink-0 overflow-hidden rounded-[3px] bg-[#1D2026] shadow-2xl ring-1 ring-white/10 transition-transform duration-300 hover:scale-[1.015] sm:w-[190px] lg:w-[215px]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -91,23 +95,22 @@ export default function HeroShowcase({
               />
             </button>
 
+            {/* Editorial Copy + Edition Unification USP Strip */}
             <div className="min-w-0 flex-1">
-              <p className="eyebrow mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
-                <span className="text-[#D4A853]">
-                  #{featuredWork.popularRank ?? 1} Canonical Pick
-                </span>
+              <p className="eyebrow mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="text-[#C87D55]">Canonical Work</span>
                 <span aria-hidden="true" className="text-white/25">
                   &middot;
                 </span>
                 <span>{featuredWork.genre}</span>
               </p>
 
-              <h1 className="text-3xl font-black leading-[1.08] tracking-tight text-[#F3F1EC] sm:text-4xl">
+              <h1 className="text-3xl font-black leading-[1.06] tracking-tight text-[#F3F1EC] sm:text-4xl lg:text-5xl">
                 {featuredWork.title}
               </h1>
 
-              <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] font-medium text-[#C8CBD2] tabular-nums">
-                <span>{featuredWork.author}</span>
+              <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] font-medium text-[#C8CBD2] tabular-nums">
+                <span className="text-[#F3F1EC]">{featuredWork.author}</span>
                 <span aria-hidden="true" className="text-white/25">
                   &middot;
                 </span>
@@ -119,23 +122,47 @@ export default function HeroShowcase({
                 <span aria-hidden="true" className="text-white/25">
                   &middot;
                 </span>
-                <span className="inline-flex items-center gap-1 font-bold text-[#F3F1EC]">
-                  <span className="text-[#D4A853]" aria-hidden="true">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="text-[#C87D55]" aria-hidden="true">
                     ★
                   </span>
-                  <span>{featuredWork.rating.toFixed(2)}</span>
+                  <span className="font-bold text-[#F3F1EC]">
+                    {featuredWork.rating.toFixed(2)}
+                  </span>
+                  {featuredWork.ratingsCount && (
+                    <span className="text-[#8E929B]">
+                      &middot; {featuredWork.ratingsCount}
+                    </span>
+                  )}
                 </span>
               </p>
 
-              <p className="mt-4 mb-6 line-clamp-3 max-w-xl text-[14.5px] leading-[1.6] text-[#C8CBD2]/90">
+              <p className="mt-4 line-clamp-2 max-w-2xl text-[15px] leading-[1.6] text-[#C8CBD2]/90">
                 {featuredWork.synopsis}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              {/* Pantheon USP Strip: Unified Editions */}
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <span className="text-[10.5px] font-bold tracking-[0.12em] text-[#8E929B] uppercase tabular-nums">
+                  {editionCount} Editions Unified:
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {editionChips.map((chip) => (
+                    <span
+                      key={chip}
+                      className="rounded border border-white/[0.1] bg-[#16181C]/80 px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#C8CBD2]"
+                    >
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenWork(featuredWork.id)}
-                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#D4A853] px-5 text-[13px] font-bold text-[#0C0D10] transition-colors hover:bg-[#E2B969]"
+                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#ECE6D8] px-5 text-[13px] font-bold text-[#0F1012] transition-colors hover:bg-[#F5F1E8]"
                 >
                   View Work
                 </button>
@@ -144,14 +171,14 @@ export default function HeroShowcase({
                   onClick={() => onToggleReadlist(featuredWork.id)}
                   className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-md border px-4 text-[13px] font-bold transition-colors ${
                     isInReadlist
-                      ? "border-white/12 bg-[#2A2E37] text-[#F3F1EC] hover:bg-[#343944]"
-                      : "border-white/15 bg-[#13151A]/80 text-[#F3F1EC] hover:border-white/30 hover:bg-[#191C22]"
+                      ? "border-white/20 bg-[#262A32] text-[#ECE6D8] hover:bg-[#2F343E]"
+                      : "border-white/15 bg-transparent text-[#F3F1EC] hover:bg-white/5"
                   }`}
                 >
                   {isInReadlist ? (
                     <>
                       <Check
-                        className="h-3.5 w-3.5 text-[#D4A853]"
+                        className="h-3.5 w-3.5 text-[#C87D55]"
                         aria-hidden="true"
                       />
                       <span>In Readlist</span>
@@ -167,94 +194,75 @@ export default function HeroShowcase({
             </div>
           </motion.div>
         </AnimatePresence>
-      </article>
+      </div>
 
-      {/* Right 4 Columns: Flat Hairline-Separated "Popular Now" Rail */}
-      <aside
-        aria-labelledby="popular-heading"
-        className="flex flex-col justify-between lg:col-span-4 lg:h-[456px]"
+      {/* Bottom 4-Column Horizontal Index Selector Bar */}
+      <div
+        role="tablist"
+        aria-label="Featured canonical works"
+        className="grid grid-cols-1 divide-y divide-white/[0.08] border-t border-white/[0.08] bg-[#111215]/90 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
       >
-        <div>
-          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-            <h2
-              id="popular-heading"
-              className="eyebrow flex items-center gap-2 text-[#F3F1EC]"
+        {FEATURED_SET.map((work, index) => {
+          const active = work.id === featuredWork.id;
+          return (
+            <button
+              key={work.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onSelectWork(work.id)}
+              className={`group relative flex items-center gap-3.5 px-5 py-3.5 text-left transition-colors ${
+                active ? "bg-[#16181C]" : "hover:bg-white/[0.03]"
+              }`}
             >
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[2px] bg-[#ECE6D8]"
+                />
+              )}
+
               <span
-                aria-hidden="true"
-                className="h-3.5 w-[2.5px] bg-[#D4A853]"
-              />
-              <span>Popular Now</span>
-            </h2>
-            <a
-              href="#top-picks"
-              className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#8E929B] transition-colors hover:text-[#D4A853]"
-            >
-              <span>View chart</span>
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </div>
+                className={`font-mono text-[11px] font-bold tabular-nums ${
+                  active ? "text-[#C87D55]" : "text-[#8E929B]"
+                }`}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-          <ul className="divide-y divide-white/[0.06]">
-            {POPULAR_WORKS.map((w) => {
-              const active = w.id === featuredWork.id;
-              return (
-                <li key={w.id}>
-                  <button
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onSelectWork(w.id)}
-                    className={`flex w-full items-center gap-3.5 border-l-2 px-3 py-3 text-left transition-colors ${
-                      active
-                        ? "border-[#D4A853] bg-white/[0.04]"
-                        : "border-transparent hover:bg-white/[0.025]"
-                    }`}
-                  >
-                    <span className="w-5 shrink-0 font-mono text-[11.5px] font-bold text-[#8E929B] tabular-nums">
-                      {String(w.popularRank ?? 0).padStart(2, "0")}
-                    </span>
-                    <span className="w-11 shrink-0 overflow-hidden rounded-[3px] bg-[#191C22] ring-1 ring-inset ring-white/10">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={w.cover}
-                        alt={`${w.title} cover`}
-                        className="aspect-[2/3] w-full object-cover"
-                      />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span
-                        className={`block truncate text-[13.5px] font-bold leading-snug ${
-                          active ? "text-[#F3F1EC]" : "text-[#C8CBD2]"
-                        }`}
-                      >
-                        {w.title}
-                      </span>
-                      <span className="mt-0.5 block truncate text-[12px] text-[#8E929B] tabular-nums">
-                        {w.author} &middot; {w.year}
-                      </span>
-                      <span className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-bold text-[#D4A853] tabular-nums">
-                        <span aria-hidden="true">★</span>
-                        <span>{w.rating.toFixed(2)}</span>
-                      </span>
-                    </span>
-                    {active && (
-                      <Bookmark
-                        className="h-3.5 w-3.5 shrink-0 text-[#D4A853]"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+              <span className="w-8 shrink-0 overflow-hidden rounded-[2px] bg-[#1D2026] ring-1 ring-white/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={work.cover}
+                  alt=""
+                  className="aspect-[2/3] w-full object-cover"
+                />
+              </span>
 
-        <p className="mt-4 hidden border-t border-white/[0.06] pt-3 text-[11.5px] text-[#8E929B] lg:block">
-          One canonical record per work, uniting translations and editions.
-        </p>
-      </aside>
+              <span className="min-w-0 flex-1">
+                <span
+                  className={`block truncate text-[13px] font-bold leading-tight ${
+                    active
+                      ? "text-[#F3F1EC]"
+                      : "text-[#C8CBD2] group-hover:text-[#F3F1EC]"
+                  }`}
+                >
+                  {work.title}
+                </span>
+                <span className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[#8E929B] tabular-nums">
+                  <span className="truncate">{work.shortAuthor ?? work.author}</span>
+                  <span aria-hidden="true" className="text-white/20">
+                    &middot;
+                  </span>
+                  <span className="shrink-0 font-bold text-[#C87D55]">
+                    ★ {work.rating.toFixed(2)}
+                  </span>
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -21,10 +21,10 @@ export default function AuthModal({ mode, onClose, onSubmit }: AuthModalProps) {
     >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/12 bg-[#13151A] p-7 focus:outline-none">
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/12 bg-[#16181C] p-7 focus:outline-none">
           <Dialog.Close
             aria-label="Close modal"
-            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#191C22] text-[#C8CBD2] transition-colors hover:border-white/25 hover:text-[#F3F1EC]"
+            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#1D2026] text-[#C8CBD2] transition-colors hover:border-white/25 hover:text-[#F3F1EC]"
           >
             <X className="h-4 w-4" />
           </Dialog.Close>
@@ -56,7 +56,7 @@ export default function AuthModal({ mode, onClose, onSubmit }: AuthModalProps) {
                 type="email"
                 required
                 placeholder="reader@pantheon.archive"
-                className="h-10 rounded-md border border-white/10 bg-[#15181E] px-3 text-[13px] font-normal text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#D4A853] focus:outline-none"
+                className="h-10 rounded-md border border-white/10 bg-[#0F1012] px-3 text-[13px] font-normal text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#C87D55] focus:outline-none"
               />
             </label>
             <label className="flex flex-col gap-1.5 text-[12px] font-bold text-[#C8CBD2]">
@@ -65,12 +65,12 @@ export default function AuthModal({ mode, onClose, onSubmit }: AuthModalProps) {
                 type="password"
                 required
                 placeholder="••••••••"
-                className="h-10 rounded-md border border-white/10 bg-[#15181E] px-3 text-[13px] font-normal text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#D4A853] focus:outline-none"
+                className="h-10 rounded-md border border-white/10 bg-[#0F1012] px-3 text-[13px] font-normal text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#C87D55] focus:outline-none"
               />
             </label>
             <button
               type="submit"
-              className="mt-1 inline-flex h-10 w-full items-center justify-center rounded-md bg-[#D4A853] text-[13px] font-bold text-[#0C0D10] transition-colors hover:bg-[#E2B969]"
+              className="mt-1 inline-flex h-10 w-full items-center justify-center rounded-md bg-[#ECE6D8] text-[13px] font-bold text-[#0F1012] transition-colors hover:bg-[#F5F1E8]"
             >
               {isSignup ? "Create account" : "Log in"}
             </button>

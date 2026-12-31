@@ -11,7 +11,7 @@ interface WikiSummaryResponse {
 }
 
 export default function PopularAuthors() {
-  const visibleCount = useVisibleCount({ base: 2, sm: 3, md: 4, lg: 6 });
+  const visibleCount = useVisibleCount({ base: 2, sm: 3, md: 4, lg: 7 });
   const [offset, setOffset] = useState(0);
   const [wikiPhotos, setWikiPhotos] = useState<Record<string, string>>({});
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
@@ -57,7 +57,7 @@ export default function PopularAuthors() {
   const total = AUTHORS.length;
   const maxOffset = Math.max(0, total - visibleCount);
   const safeOffset = Math.min(offset, maxOffset);
-  const step = Math.min(3, visibleCount);
+  const step = Math.min(2, visibleCount);
 
   const visibleAuthors = AUTHORS.slice(safeOffset, safeOffset + visibleCount);
 
@@ -66,9 +66,7 @@ export default function PopularAuthors() {
       <SectionHeader
         id="authors-heading"
         title="Most Popular Authors"
-        showChevron
-        href="#authors"
-        meta={`${safeOffset + 1}–${Math.min(total, safeOffset + visibleCount)} of ${total}`}
+        label={`${safeOffset + 1}–${Math.min(total, safeOffset + visibleCount)} of ${total}`}
         onPrev={() => setOffset((prev) => Math.max(0, prev - step))}
         onNext={() => setOffset((prev) => Math.min(maxOffset, prev + step))}
         prevDisabled={safeOffset === 0}
@@ -77,7 +75,7 @@ export default function PopularAuthors() {
         nextLabel="Next authors"
       />
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
         {visibleAuthors.map((author) => {
           const wikiSrc = wikiPhotos[author.wikiTitle];
           const useWiki = Boolean(wikiSrc && !failedUrls[wikiSrc]);
@@ -88,9 +86,9 @@ export default function PopularAuthors() {
           return (
             <article
               key={author.rank}
-              className="group flex flex-col items-center rounded-md px-3 py-4 text-center transition-colors hover:bg-[#13151A]"
+              className="group flex flex-col items-center rounded-md px-2 py-3 text-center transition-colors hover:bg-[#16181C]"
             >
-              <div className="relative mb-3.5 h-28 w-28 overflow-hidden rounded-full bg-[#191C22] ring-1 ring-white/15">
+              <div className="relative mb-3.5 h-28 w-28 overflow-hidden rounded-full bg-[#1D2026] ring-1 ring-white/15">
                 {resolvedSrc ? (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -120,7 +118,7 @@ export default function PopularAuthors() {
               </div>
 
               <div className="flex w-full items-baseline justify-center gap-1.5">
-                <span className="font-mono text-[11px] font-bold text-[#D4A853] tabular-nums">
+                <span className="font-mono text-[11px] font-bold text-[#C87D55] tabular-nums">
                   {String(author.rank).padStart(2, "0")}
                 </span>
                 <h3 className="truncate text-[14px] font-bold tracking-tight text-[#F3F1EC]">

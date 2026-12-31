@@ -26,17 +26,17 @@ export default function WorkModal({
     >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[calc(100%-32px)] max-w-[700px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-white/12 bg-[#13151A] p-7 focus:outline-none">
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[calc(100%-32px)] max-w-[700px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-white/12 bg-[#16181C] p-7 focus:outline-none">
           <Dialog.Close
             aria-label="Close modal"
-            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#191C22] text-[#C8CBD2] transition-colors hover:border-white/25 hover:text-[#F3F1EC]"
+            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#1D2026] text-[#C8CBD2] transition-colors hover:border-white/25 hover:text-[#F3F1EC]"
           >
             <X className="h-4 w-4" />
           </Dialog.Close>
 
           {work && (
             <div className="grid grid-cols-1 items-start gap-7 sm:grid-cols-[184px_minmax(0,1fr)]">
-              <div className="max-w-[184px] overflow-hidden rounded-[3px] bg-[#191C22] ring-1 ring-inset ring-white/10">
+              <div className="max-w-[184px] overflow-hidden rounded-[3px] bg-[#1D2026] ring-1 ring-inset ring-white/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={work.cover}
@@ -47,7 +47,7 @@ export default function WorkModal({
 
               <div>
                 <p className="eyebrow mb-2 flex items-center gap-2 tabular-nums">
-                  <span className="text-[#D4A853]">
+                  <span className="text-[#C87D55]">
                     ★ {work.rating.toFixed(2)} / 5.0
                   </span>
                   <span className="text-white/25" aria-hidden="true">
@@ -72,14 +72,14 @@ export default function WorkModal({
                   onClick={() => onToggleReadlist(work.id)}
                   className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-4 text-[13px] font-bold transition-colors ${
                     isInReadlist
-                      ? "border-white/12 bg-[#2A2E37] text-[#F3F1EC] hover:bg-[#343944]"
-                      : "border-[#D4A853] bg-[#D4A853] text-[#0C0D10] hover:border-[#E2B969] hover:bg-[#E2B969]"
+                      ? "border-white/15 bg-[#262A32] text-[#ECE6D8] hover:bg-[#2F343E]"
+                      : "border-[#ECE6D8] bg-[#ECE6D8] text-[#0F1012] hover:bg-[#F5F1E8]"
                   }`}
                 >
                   {isInReadlist ? (
                     <>
                       <Check
-                        className="h-3.5 w-3.5 text-[#D4A853]"
+                        className="h-3.5 w-3.5 text-[#C87D55]"
                         aria-hidden="true"
                       />
                       <span>In Readlist</span>

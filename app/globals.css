@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0c0d10;
+  --background: #0f1012;
   --foreground: #f3f1ec;
-  --surface: #13151a;
-  --surface-elevated: #191c22;
-  --input-bg: #15181e;
-  --saved: #2a2e37;
-  --accent: #d4a853;
-  --accent-hover: #e2b969;
+  --surface: #16181c;
+  --surface-hero: #14161a;
+  --surface-elevated: #1d2026;
+  --input-bg: #16181c;
+  --ivory: #ece6d8;
+  --ivory-hover: #f5f1e8;
+  --accent: #c87d55;
+  --accent-hover: #d78e66;
+  --saved: #262a32;
   --border: rgba(255, 255, 255, 0.08);
   --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.15);
   --ink-secondary: #c8cbd2;
   --ink-muted: #8e929b;
   color-scheme: dark;
@@ -22,10 +25,10 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
+  --color-ivory: var(--ivory);
   --color-saved: var(--saved);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-gold: var(--accent);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-muted: var(--ink-muted);
@@ -80,6 +83,6 @@
   background: radial-gradient(
     circle at 50% 42%,
     transparent 52%,
-    rgba(12, 13, 16, 0.55) 100%
+    rgba(15, 16, 18, 0.58) 100%
   );
 }

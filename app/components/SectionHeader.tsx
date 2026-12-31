@@ -1,11 +1,11 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface SectionHeaderProps {
   id: string;
   title: string;
-  meta?: string;
-  showChevron?: boolean;
-  href?: string;
+  label?: string;
+  actionLabel?: string;
+  actionHref?: string;
   onPrev?: () => void;
   onNext?: () => void;
   prevDisabled?: boolean;
@@ -17,9 +17,9 @@ interface SectionHeaderProps {
 export default function SectionHeader({
   id,
   title,
-  meta,
-  showChevron = false,
-  href,
+  label,
+  actionLabel,
+  actionHref,
   onPrev,
   onNext,
   prevDisabled = false,
@@ -30,42 +30,28 @@ export default function SectionHeader({
   const hasControls = Boolean(onPrev && onNext);
 
   return (
-    <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3">
-      <div className="flex min-w-0 items-center gap-2.5">
-        <span
-          className="h-5 w-[3px] shrink-0 bg-[#D4A853]"
-          aria-hidden="true"
-        />
+    <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4 border-t border-white/[0.08] pt-5">
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2
           id={id}
-          className="truncate text-[20px] font-black leading-tight tracking-tight text-[#F3F1EC]"
+          className="text-xl font-black leading-tight tracking-tight text-[#F3F1EC]"
         >
-          {href ? (
-            <a
-              href={href}
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#D4A853]"
-            >
-              <span>{title}</span>
-              {showChevron && (
-                <ChevronRight className="h-4 w-4 text-[#8E929B]" aria-hidden="true" />
-              )}
-            </a>
-          ) : (
-            <span className="inline-flex items-center gap-1">
-              <span>{title}</span>
-              {showChevron && (
-                <ChevronRight className="h-4 w-4 text-[#8E929B]" aria-hidden="true" />
-              )}
-            </span>
-          )}
+          {title}
         </h2>
+        {label && (
+          <span className="eyebrow tabular-nums">{label}</span>
+        )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-3">
-        {meta && (
-          <span className="hidden text-[12px] font-bold tracking-[0.04em] text-[#8E929B] tabular-nums sm:inline">
-            {meta}
-          </span>
+      <div className="flex shrink-0 items-center gap-4">
+        {actionLabel && actionHref && (
+          <a
+            href={actionHref}
+            className="inline-flex items-center gap-1.5 text-[12px] font-bold tracking-[0.02em] text-[#8E929B] transition-colors hover:text-[#ECE6D8]"
+          >
+            <span>{actionLabel}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         )}
         {hasControls && (
           <div className="flex items-center gap-1.5">
@@ -74,7 +60,7 @@ export default function SectionHeader({
               onClick={onPrev}
               disabled={prevDisabled}
               aria-label={prevLabel}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] bg-[#13151A] text-[#F3F1EC] transition-colors hover:border-white/25 hover:bg-[#191C22] disabled:opacity-30"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] bg-[#16181C] text-[#ECE6D8] transition-colors hover:border-white/25 hover:bg-[#1D2026] disabled:opacity-30"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -83,7 +69,7 @@ export default function SectionHeader({
               onClick={onNext}
               disabled={nextDisabled}
               aria-label={nextLabel}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] bg-[#13151A] text-[#F3F1EC] transition-colors hover:border-white/25 hover:bg-[#191C22] disabled:opacity-30"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/[0.1] bg-[#16181C] text-[#ECE6D8] transition-colors hover:border-white/25 hover:bg-[#1D2026] disabled:opacity-30"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
