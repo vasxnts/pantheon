@@ -1,17 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { getWorkById } from "@/app/data/catalog";
+import { ChevronRight } from "lucide-react";
+import { getWorkById, type Work } from "@/app/data/catalog";
+import SectionHeader from "./SectionHeader";
 import { useVisibleCount } from "./useVisibleCount";
 
 interface ReadlistCarouselProps {
   readlistIds: string[];
   onOpenWork: (workId: string) => void;
 }
-
-const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
 export default function ReadlistCarousel({
   readlistIds,
@@ -22,111 +20,76 @@ export default function ReadlistCarousel({
 
   const items = readlistIds
     .map((id) => getWorkById(id))
-    .filter((w) => w !== undefined);
+    .filter((w): w is Work => w !== undefined);
   const total = items.length;
   const maxOffset = Math.max(0, total - visibleCount);
   const safeOffset = Math.min(offset, maxOffset);
-  const step = visibleCount === 1 ? 1 : 2;
+  const step = Math.min(2, visibleCount);
+
+  const visibleItems = items.slice(safeOffset, safeOffset + visibleCount);
 
   return (
-    <section id="readlist" aria-labelledby="readlist-heading" className="mt-10">
-      <div className="mb-[18px] flex items-baseline justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          <span
-            className="h-[22px] w-[3.5px] shrink-0 rounded-[2px] bg-accent"
-            aria-hidden="true"
-          />
-          <h2
-            id="readlist-heading"
-            className="font-sans text-[26px] font-black leading-[1.15] tracking-[-0.025em] text-foreground"
-          >
-            Your readlist
-          </h2>
-        </div>
-        <span className="text-[12px] whitespace-nowrap text-muted">
-          {total} work{total === 1 ? "" : "s"} queued
-        </span>
-      </div>
+    <section id="readlist" aria-labelledby="readlist-heading" className="mt-14">
+      <SectionHeader
+        id="readlist-heading"
+        title="Your Readlist"
+        meta={`${total} work${total === 1 ? "" : "s"} queued`}
+        onPrev={total > visibleCount ? () => setOffset((p) => Math.max(0, p - step)) : undefined}
+        onNext={total > visibleCount ? () => setOffset((p) => Math.min(maxOffset, p + step)) : undefined}
+        prevDisabled={safeOffset === 0}
+        nextDisabled={safeOffset >= maxOffset}
+        prevLabel="Previous readlist works"
+        nextLabel="Next readlist works"
+      />
 
       {total === 0 ? (
-        <div className="rounded-xl border border-border bg-surface px-5 py-8 text-center text-[13px] text-muted">
-          Your readlist is empty. Add a work from Top picks or the hero banner.
+        <div className="rounded-md border border-white/[0.06] bg-[#13151A] px-5 py-8 text-center text-[13px] text-[#8E929B]">
+          Your readlist is empty. Click the bookmark ribbon on any work to queue it.
         </div>
       ) : (
-        <div className="overflow-hidden py-2 -my-2 px-0.5 -mx-0.5">
-          <motion.div
-            className="flex -mx-2"
-            animate={{ x: `-${safeOffset * (100 / visibleCount)}%` }}
-            transition={{ duration: 0.44, ease: EASE_EDITORIAL }}
-          >
-            {items.map((work) => (
-              <div
-                key={work.id}
-                className="shrink-0 px-2"
-                style={{ width: `${100 / visibleCount}%` }}
-              >
-                <article className="flex h-full items-center gap-[15px] rounded-xl border border-border bg-surface px-4 py-[15px] shadow-[0_6px_18px_rgba(0,0,0,0.22)] transition-all hover:border-border-strong hover:bg-surface-elevated hover:shadow-[0_12px_28px_rgba(0,0,0,0.38)]">
-                  <div className="h-[88px] w-[58px] shrink-0 overflow-hidden rounded-[5px] border border-border bg-[#211e1b]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={work.cover}
-                      alt={`${work.title} cover`}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-[14px] font-bold leading-[1.25] text-foreground">
-                      {work.title}
-                    </h3>
-                    <p className="mt-[3px] truncate text-[11.5px] text-muted">
-                      {work.author}
-                    </p>
-                    <p className="mt-0.5 mb-[9px] font-mono text-[11px] text-secondary">
-                      {work.pages} pages
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => onOpenWork(work.id)}
-                      className="h-[26px] rounded-full border border-border-strong bg-subtle px-3.5 text-[11.5px] font-semibold text-foreground transition-colors hover:bg-[#2a2622]"
-                    >
-                      Open
-                    </button>
-                  </div>
-                </article>
-              </div>
-            ))}
-          </motion.div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleItems.map((work) => (
+            <button
+              key={work.id}
+              type="button"
+              onClick={() => onOpenWork(work.id)}
+              className="group flex w-full items-center gap-3.5 rounded-md border border-white/[0.06] bg-[#13151A] p-3 text-left transition-colors hover:border-white/[0.12] hover:bg-[#191C22]"
+            >
+              <span className="w-14 shrink-0 overflow-hidden rounded-[3px] bg-[#191C22] ring-1 ring-inset ring-white/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={work.cover}
+                  alt={`${work.title} cover`}
+                  className="aspect-[2/3] w-full object-cover"
+                />
+              </span>
+
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[14px] font-bold leading-snug text-[#F3F1EC] transition-colors group-hover:text-[#D4A853]">
+                  {work.title}
+                </span>
+                <span className="mt-0.5 block truncate text-[12px] text-[#8E929B]">
+                  {work.author}
+                </span>
+                <span className="mt-2 flex items-center gap-2 text-[11.5px] font-bold text-[#8E929B] tabular-nums">
+                  <span>{work.pages} pp.</span>
+                  <span aria-hidden="true" className="text-white/20">
+                    &middot;
+                  </span>
+                  <span className="text-[#D4A853]">
+                    ★ {work.rating.toFixed(2)}
+                  </span>
+                </span>
+              </span>
+
+              <ChevronRight
+                className="h-4 w-4 shrink-0 text-[#8E929B]/50 transition-all group-hover:translate-x-0.5 group-hover:text-[#F3F1EC]"
+                aria-hidden="true"
+              />
+            </button>
+          ))}
         </div>
       )}
-
-      <div
-        className="mt-4 flex items-center justify-end gap-2"
-        aria-label="Readlist pagination"
-      >
-        <span className="mr-1 font-mono text-[11.5px] text-muted">
-          {total === 0
-            ? "0 of 0"
-            : `${safeOffset + 1}–${Math.min(total, safeOffset + visibleCount)} of ${total}`}
-        </span>
-        <button
-          type="button"
-          disabled={safeOffset === 0}
-          onClick={() => setOffset((prev) => Math.max(0, prev - step))}
-          aria-label="Previous readlist items"
-          className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-border-strong bg-surface text-foreground transition-colors hover:bg-subtle disabled:opacity-35"
-        >
-          <ChevronLeft className="h-3.5 w-3.5" />
-        </button>
-        <button
-          type="button"
-          disabled={safeOffset >= maxOffset}
-          onClick={() => setOffset((prev) => Math.min(maxOffset, prev + step))}
-          aria-label="Next readlist items"
-          className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-border-strong bg-surface text-foreground transition-colors hover:bg-subtle disabled:opacity-35"
-        >
-          <ChevronRight className="h-3.5 w-3.5" />
-        </button>
-      </div>
     </section>
   );
 }

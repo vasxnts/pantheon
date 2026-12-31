@@ -4,7 +4,7 @@ import "./globals.css";
 
 const lato = Lato({
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "700", "900"],
+  weight: ["400", "700", "900"],
   style: ["normal", "italic"],
   variable: "--font-lato",
 });
@@ -16,13 +16,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0d0c0b",
+  themeColor: "#0C0D10",
 };
 
 export const metadata: Metadata = {
-  title: "Pantheon — One work, one page",
+  title: "Pantheon — One canonical work. Every edition.",
   description:
-    "Pantheon is an IMDb-style canonical book catalog uniting localized editions, ratings, and literary notes on one timeless work page.",
+    "Pantheon is an editorial canonical book catalog uniting localized editions, ratings, and literary notes on one timeless work page.",
   icons: {
     icon: "/assets/pantheon-logo.svg",
   },
@@ -34,11 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${lato.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="font-sans antialiased bg-background text-foreground">
+    <html lang="en" className={`${lato.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-[#0C0D10] font-sans text-[#F3F1EC] antialiased">
         {children}
       </body>
     </html>

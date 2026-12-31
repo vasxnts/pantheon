@@ -20,26 +20,26 @@ export default function AuthModal({ mode, onClose, onSubmit }: AuthModalProps) {
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/72 backdrop-blur-xs" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-border-strong bg-surface-elevated p-7 shadow-[0_28px_72px_rgba(0,0,0,0.68)] focus:outline-none">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-32px)] max-w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/12 bg-[#13151A] p-7 focus:outline-none">
           <Dialog.Close
             aria-label="Close modal"
-            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-strong bg-surface text-secondary transition-colors hover:bg-subtle hover:text-foreground"
+            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#191C22] text-[#C8CBD2] transition-colors hover:border-white/25 hover:text-[#F3F1EC]"
           >
             <X className="h-4 w-4" />
           </Dialog.Close>
 
           <div className="mb-5 text-center">
-            <PantheonLogo size={46} className="mx-auto mb-3.5" />
-            <Dialog.Title className="font-sans text-[24px] font-black tracking-[-0.02em] text-foreground">
+            <PantheonLogo size={36} className="mx-auto mb-3" />
+            <Dialog.Title className="text-xl font-black tracking-tight text-[#F3F1EC]">
               {isSignup
                 ? "Create your Pantheon account"
                 : "Sign in to Pantheon"}
             </Dialog.Title>
-            <Dialog.Description className="mt-1.5 text-[13px] text-muted">
+            <Dialog.Description className="mt-1.5 text-[13px] text-[#8E929B]">
               {isSignup
                 ? "Track canonical works, localized editions, and personal ratings."
-                : "Keep your readlist, canonical ratings, and edition notes in sync."}
+                : "Restore your readlist, canonical ratings, and edition notes."}
             </Dialog.Description>
           </div>
 
@@ -50,27 +50,27 @@ export default function AuthModal({ mode, onClose, onSubmit }: AuthModalProps) {
               if (mode) onSubmit(mode);
             }}
           >
-            <label className="flex flex-col gap-1.5 text-[12.5px] font-semibold text-secondary">
+            <label className="flex flex-col gap-1.5 text-[12px] font-bold text-[#C8CBD2]">
               <span>Email</span>
               <input
                 type="email"
                 required
                 placeholder="reader@pantheon.archive"
-                className="h-10 rounded-lg border border-border-strong bg-surface px-3 text-[13.5px] font-normal text-foreground placeholder:text-muted transition-shadow focus:border-accent focus:ring-3 focus:ring-accent/20 focus:outline-none"
+                className="h-10 rounded-md border border-white/10 bg-[#15181E] px-3 text-[13px] font-normal text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#D4A853] focus:outline-none"
               />
             </label>
-            <label className="flex flex-col gap-1.5 text-[12.5px] font-semibold text-secondary">
+            <label className="flex flex-col gap-1.5 text-[12px] font-bold text-[#C8CBD2]">
               <span>Password</span>
               <input
                 type="password"
                 required
                 placeholder="••••••••"
-                className="h-10 rounded-lg border border-border-strong bg-surface px-3 text-[13.5px] font-normal text-foreground placeholder:text-muted transition-shadow focus:border-accent focus:ring-3 focus:ring-accent/20 focus:outline-none"
+                className="h-10 rounded-md border border-white/10 bg-[#15181E] px-3 text-[13px] font-normal text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#D4A853] focus:outline-none"
               />
             </label>
             <button
               type="submit"
-              className="mt-1 inline-flex h-10 w-full items-center justify-center rounded-full border border-accent bg-accent text-[13px] font-semibold text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className="mt-1 inline-flex h-10 w-full items-center justify-center rounded-md bg-[#D4A853] text-[13px] font-bold text-[#0C0D10] transition-colors hover:bg-[#E2B969]"
             >
               {isSignup ? "Create account" : "Log in"}
             </button>

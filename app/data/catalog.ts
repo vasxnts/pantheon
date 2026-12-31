@@ -26,10 +26,9 @@ export interface Author {
   name: string;
   work: string;
   readers: string;
-  photo: string;
+  photo?: string;
   wikiTitle: string;
   initials: string;
-  tone: "navy" | "sepia" | "slate";
 }
 
 export interface RatingEntry {
@@ -38,12 +37,16 @@ export interface RatingEntry {
   score: number;
 }
 
-export interface NewsItem {
+export interface CommunityReview {
   id: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  source: string;
+  workId: string;
+  reviewer: string;
+  handle: string;
+  initials: string;
+  score: number;
+  edition: string;
+  quote: string;
+  date: string;
 }
 
 export const WORKS: Work[] = [
@@ -131,6 +134,25 @@ export const WORKS: Work[] = [
     ],
   },
   {
+    id: "war-and-peace",
+    title: "War and Peace",
+    author: "Leo Tolstoy",
+    shortAuthor: "Leo Tolstoy",
+    year: 1869,
+    pages: 1225,
+    rating: 4.82,
+    genre: "Epic realist novel",
+    cover: "/assets/covers/war-and-peace.jpg",
+    fallback: "/assets/covers/war-and-peace.jpg",
+    synopsis:
+      "Across Napoleon's invasion of Russia, aristocratic salons and battlefields intertwine in a sweeping meditation on history and free will.",
+    editions: [
+      { lang: "RU (Original)", title: "Война и мир", isbn: "978-5-389-07435-4" },
+      { lang: "EN (Penguin)", title: "War and Peace (Briggs)", isbn: "978-0-140-44793-4" },
+      { lang: "EN", title: "War and Peace (Pevear & Volokhonsky)", isbn: "978-1-4000-7998-8" },
+    ],
+  },
+  {
     id: "blade-runner",
     title: "Do Androids Dream of Electric Sheep?",
     author: "Philip K. Dick",
@@ -202,117 +224,6 @@ export const WORKS: Work[] = [
       { lang: "EN (UK)", title: "The Maid (HarperCollins)", isbn: "978-0-00-843576-9" },
     ],
   },
-  {
-    id: "rings-of-saturn",
-    title: "The Rings of Saturn",
-    author: "W.G. Sebald",
-    shortAuthor: "W.G. Sebald",
-    year: 1995,
-    pages: 296,
-    rating: 4.89,
-    genre: "Literary travelogue",
-    cover: "/assets/covers/rings-of-saturn.jpg",
-    fallback: "/assets/covers/rings-of-saturn.svg",
-    synopsis:
-      "A meditative walking tour through coastal Suffolk that dissolves boundaries between travelogue, memory, and European history.",
-    editions: [
-      { lang: "DE (Original)", title: "Die Ringe des Saturn", isbn: "978-3-8218-4448-0" },
-      { lang: "EN", title: "The Rings of Saturn (trans. Michael Hulse)", isbn: "978-0-8112-1413-1" },
-      { lang: "FR", title: "Les Anneaux de Saturne", isbn: "978-2-07-042862-5" },
-    ],
-  },
-  {
-    id: "invisible-cities",
-    title: "Invisible Cities",
-    author: "Italo Calvino",
-    shortAuthor: "Italo Calvino",
-    year: 1972,
-    pages: 165,
-    rating: 4.86,
-    genre: "Philosophical fiction",
-    cover: "/assets/covers/invisible-cities.jpg",
-    fallback: "/assets/covers/invisible-cities.svg",
-    synopsis:
-      "Marco Polo describes fifty-five imaginary cities to aging emperor Kublai Khan, mapping memory, desire, mirrors, and fragile architecture.",
-    editions: [
-      { lang: "IT (Original)", title: "Le città invisibili", isbn: "978-88-04-66838-1" },
-      { lang: "EN", title: "Invisible Cities (trans. William Weaver)", isbn: "978-0-15-645380-6" },
-      { lang: "PL", title: "Niewidzialne miasta", isbn: "978-83-62308-94-1" },
-    ],
-  },
-  {
-    id: "ficciones",
-    title: "Ficciones",
-    author: "Jorge Luis Borges",
-    shortAuthor: "J.L. Borges",
-    year: 1944,
-    pages: 174,
-    rating: 4.92,
-    genre: "Speculative short stories",
-    cover: "/assets/covers/ficciones.jpg",
-    fallback: "/assets/covers/ficciones.svg",
-    synopsis:
-      "Infinite hexagonal libraries, forking gardens of time, and imagined encyclopedias that bend reality into serene geometric labyrinths.",
-    editions: [
-      { lang: "ES (Original)", title: "Ficciones", isbn: "978-84-206-7420-9" },
-      { lang: "EN", title: "Ficciones (ed. Anthony Kerrigan)", isbn: "978-0-8021-3030-3" },
-      { lang: "UK", title: "Вигадані історії", isbn: "978-966-97999-1-3" },
-    ],
-  },
-  {
-    id: "pedro-paramo",
-    title: "Pedro Páramo",
-    author: "Juan Rulfo",
-    shortAuthor: "Juan Rulfo",
-    year: 1955,
-    pages: 128,
-    rating: 4.78,
-    genre: "Magical realism",
-    cover: "/assets/covers/pedro-paramo.jpg",
-    fallback: "/assets/covers/pedro-paramo.svg",
-    synopsis:
-      "Juan Preciado journeys to the sun-bleached ghost town of Comala to find his father, only to enter a chorus of whispering memories.",
-    editions: [
-      { lang: "ES (Original)", title: "Pedro Páramo", isbn: "978-84-376-0418-3" },
-      { lang: "EN", title: "Pedro Páramo (trans. Douglas Weatherford)", isbn: "978-0-8021-6093-5" },
-    ],
-  },
-  {
-    id: "2666",
-    title: "2666",
-    author: "Roberto Bolaño",
-    shortAuthor: "Roberto Bolaño",
-    year: 2004,
-    pages: 898,
-    rating: 4.91,
-    genre: "Monumental novel",
-    cover: "/assets/covers/2666.jpg",
-    fallback: "/assets/covers/2666.svg",
-    synopsis:
-      "Five interlocking novels converge around a mysterious northern Mexican desert city and an elusive twentieth-century German writer.",
-    editions: [
-      { lang: "ES (Original)", title: "2666", isbn: "978-84-339-6867-8" },
-      { lang: "EN", title: "2666 (trans. Natasha Wimmer)", isbn: "978-0-312-42921-8" },
-    ],
-  },
-  {
-    id: "war-and-peace",
-    title: "War and Peace",
-    author: "Leo Tolstoy",
-    shortAuthor: "Leo Tolstoy",
-    year: 1869,
-    pages: 1225,
-    rating: 4.82,
-    genre: "Epic realist novel",
-    cover: "/assets/covers/war-and-peace.jpg",
-    fallback: "/assets/covers/war-and-peace.svg",
-    synopsis:
-      "Across Napoleon's invasion of Russia, aristocratic salons and battlefields intertwine in a sweeping meditation on history and free will.",
-    editions: [
-      { lang: "RU (Original)", title: "Война и мир", isbn: "978-5-389-07435-4" },
-      { lang: "EN", title: "War and Peace (Pevear & Volokhonsky)", isbn: "978-1-4000-7998-8" },
-    ],
-  },
 ];
 
 export const AUTHORS: Author[] = [
@@ -324,17 +235,14 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/dostoevsky.jpg",
     wikiTitle: "Fyodor_Dostoevsky",
     initials: "FD",
-    tone: "slate",
   },
   {
     rank: 2,
-    name: "Freida McFadden",
-    work: "The Housemaid",
+    name: "Cormac McCarthy",
+    work: "Blood Meridian",
     readers: "54.2k readers",
-    photo: "/assets/authors/mcfadden.jpg",
-    wikiTitle: "Freida_McFadden",
-    initials: "FM",
-    tone: "navy",
+    wikiTitle: "Cormac_McCarthy",
+    initials: "CM",
   },
   {
     rank: 3,
@@ -344,7 +252,6 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/nietzsche.jpg",
     wikiTitle: "Friedrich_Nietzsche",
     initials: "FN",
-    tone: "sepia",
   },
   {
     rank: 4,
@@ -354,7 +261,6 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/tolstoy.jpg",
     wikiTitle: "Leo_Tolstoy",
     initials: "LT",
-    tone: "slate",
   },
   {
     rank: 5,
@@ -364,7 +270,6 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/shakespeare.jpg",
     wikiTitle: "William_Shakespeare",
     initials: "WS",
-    tone: "sepia",
   },
   {
     rank: 6,
@@ -374,7 +279,6 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/lem.jpg",
     wikiTitle: "Stanisław_Lem",
     initials: "SL",
-    tone: "slate",
   },
   {
     rank: 7,
@@ -384,7 +288,6 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/tokarczuk.jpg",
     wikiTitle: "Olga_Tokarczuk",
     initials: "OT",
-    tone: "sepia",
   },
   {
     rank: 8,
@@ -394,7 +297,6 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/stendhal.jpg",
     wikiTitle: "Stendhal",
     initials: "ST",
-    tone: "navy",
   },
   {
     rank: 9,
@@ -404,83 +306,76 @@ export const AUTHORS: Author[] = [
     photo: "/assets/authors/dreiser.jpg",
     wikiTitle: "Theodore_Dreiser",
     initials: "TD",
-    tone: "slate",
   },
 ];
 
 export const PICKS_ORDER: string[] = [
   "brothers-karamazov",
   "dune",
+  "war-and-peace",
+  "solaris",
   "blade-runner",
+  "austerlitz",
   "the-great-gatsby",
   "the-time-machine",
-  "solaris",
-  "austerlitz",
   "the-maid",
-  "ficciones",
-  "invisible-cities",
-  "2666",
-  "rings-of-saturn",
-  "pedro-paramo",
-  "war-and-peace",
 ];
 
+// Realistic initial shelf: only a subset of Top Picks are already saved.
 export const INITIAL_READLIST: string[] = [
-  "solaris",
   "austerlitz",
-  "dune",
-  "blade-runner",
-  "brothers-karamazov",
-  "the-great-gatsby",
-  "the-time-machine",
-  "the-maid",
-  "invisible-cities",
-  "2666",
-  "rings-of-saturn",
-  "ficciones",
-  "pedro-paramo",
   "war-and-peace",
+  "solaris",
+  "the-great-gatsby",
 ];
 
 export const USER_RATINGS: RatingEntry[] = [
   { workId: "brothers-karamazov", date: "Dec 28", score: 5.0 },
   { workId: "dune", date: "Dec 22", score: 4.9 },
-  { workId: "the-great-gatsby", date: "Dec 15", score: 4.6 },
-  { workId: "blade-runner", date: "Dec 09", score: 4.8 },
+  { workId: "war-and-peace", date: "Dec 18", score: 4.8 },
+  { workId: "austerlitz", date: "Dec 12", score: 4.9 },
   { workId: "solaris", date: "Dec 02", score: 4.8 },
-  { workId: "austerlitz", date: "Nov 24", score: 4.9 },
-  { workId: "the-time-machine", date: "Nov 14", score: 4.4 },
-  { workId: "the-maid", date: "Nov 05", score: 4.1 },
-  { workId: "ficciones", date: "Oct 26", score: 5.0 },
-  { workId: "invisible-cities", date: "Oct 18", score: 4.8 },
-  { workId: "2666", date: "Oct 04", score: 4.7 },
-  { workId: "war-and-peace", date: "Sep 14", score: 4.7 },
+  { workId: "blade-runner", date: "Nov 21", score: 4.7 },
+  { workId: "the-great-gatsby", date: "Nov 14", score: 4.6 },
+  { workId: "the-time-machine", date: "Nov 05", score: 4.4 },
 ];
 
-export const TOP_NEWS: NewsItem[] = [
+export const COMMUNITY_REVIEWS: CommunityReview[] = [
   {
-    id: "odyssey-translations",
-    category: "Editorial · 2h ago",
-    title: "14 Translations of The Odyssey Compared Side by Side",
-    excerpt:
-      "Verse notes from Wilson, Fagles, and Lattimore now sit together with reader annotations.",
-    source: "Pantheon Editorial",
+    id: "rev-karamazov",
+    workId: "brothers-karamazov",
+    reviewer: "Elena Kovacs",
+    handle: "@ekovacs",
+    initials: "EK",
+    score: 5.0,
+    edition: "Pevear & Volokhonsky (EN)",
+    quote:
+      "The Grand Inquisitor chapter alone justifies the entire novel. Unifying the Russian and English editions here finally preserves the debate in one thread.",
+    date: "2h ago",
   },
   {
-    id: "translated-shortlist",
-    category: "Prize watch · Yesterday",
-    title: "2026 International Translated Fiction Shortlist Announced",
-    excerpt:
-      "Explore every shortlisted work, translator notes, and early reader scores ahead of March.",
-    source: "Literary Desk",
+    id: "rev-war-and-peace",
+    workId: "war-and-peace",
+    reviewer: "Marcus Hale",
+    handle: "@mhale",
+    initials: "MH",
+    score: 4.8,
+    edition: "Penguin Classics — Briggs",
+    quote:
+      "Less a war chronicle than a symphony of hesitation and coincidence. Comparing Briggs against Maude side by side completely transformed Pierre's arc.",
+    date: "Yesterday",
   },
   {
-    id: "duplicate-isbn",
-    category: "Archive · Dec 26",
-    title: "Why Duplicate ISBN Entries Distort Literary Ratings",
-    excerpt:
-      "Preserving marginalia and community consensus across decades of international reprints.",
-    source: "Pantheon Notes",
+    id: "rev-solaris",
+    workId: "solaris",
+    reviewer: "Nadia Osei",
+    handle: "@nosei",
+    initials: "NO",
+    score: 4.9,
+    edition: "Bill Johnston (EN, direct from PL)",
+    quote:
+      "Reading Johnston's direct translation after decades of the relay text restores Lem's dry irony and turns the ocean from a riddle into a mirror.",
+    date: "Dec 26",
   },
 ];
 

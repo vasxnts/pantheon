@@ -1,23 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0c0b;
-  --foreground: #f2ede6;
-  --surface: #161412;
-  --surface-elevated: #1e1b18;
-  --subtle: #201d1a;
-  --subtle-hover: #2a2622;
-  --rose-tint: #231319;
-  --accent: #b8294a;
-  --accent-hover: #d13558;
-  --accent-soft: #2e151d;
-  --border: #26221e;
-  --border-strong: #39332d;
-  --border-active: #b8294a;
-  --ink-secondary: #c5beb3;
-  --ink-muted: #938b80;
-  --navy: #2a436e;
-  --gold: #e0ad42;
+  --background: #0c0d10;
+  --foreground: #f3f1ec;
+  --surface: #13151a;
+  --surface-elevated: #191c22;
+  --input-bg: #15181e;
+  --saved: #2a2e37;
+  --accent: #d4a853;
+  --accent-hover: #e2b969;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --ink-secondary: #c8cbd2;
+  --ink-muted: #8e929b;
   color-scheme: dark;
 }
 
@@ -26,16 +22,14 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --color-subtle: var(--subtle);
+  --color-saved: var(--saved);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
-  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--accent);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-muted: var(--ink-muted);
   --color-secondary: var(--ink-secondary);
-  --color-navy: var(--navy);
-  --color-gold: var(--gold);
 
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
@@ -44,11 +38,13 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 92px;
+    overflow-x: clip;
+    scroll-padding-top: 80px;
+    background: var(--background);
   }
 
   body {
+    overflow-x: clip;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
@@ -67,22 +63,23 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #39332d transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
   }
 }
 
-.hero-scrim {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(9, 8, 7, 0.88) 0%,
-      rgba(12, 10, 8, 0.62) 48%,
-      rgba(10, 8, 7, 0.24) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(8, 7, 6, 0.9) 0%,
-      rgba(8, 7, 6, 0.24) 55%,
-      rgba(8, 7, 6, 0.12) 100%
-    );
+.eyebrow {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.portrait-vignette {
+  background: radial-gradient(
+    circle at 50% 42%,
+    transparent 52%,
+    rgba(12, 13, 16, 0.55) 100%
+  );
 }

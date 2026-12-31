@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import type { Work } from "@/app/data/catalog";
 
 interface WorkModalProps {
@@ -25,18 +25,18 @@ export default function WorkModal({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/72 backdrop-blur-xs" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[calc(100%-32px)] max-w-[700px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-border-strong bg-surface-elevated p-7 shadow-[0_28px_72px_rgba(0,0,0,0.68)] focus:outline-none">
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[calc(100%-32px)] max-w-[700px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-lg border border-white/12 bg-[#13151A] p-7 focus:outline-none">
           <Dialog.Close
             aria-label="Close modal"
-            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border-strong bg-surface text-secondary transition-colors hover:bg-subtle hover:text-foreground"
+            className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-[#191C22] text-[#C8CBD2] transition-colors hover:border-white/25 hover:text-[#F3F1EC]"
           >
             <X className="h-4 w-4" />
           </Dialog.Close>
 
           {work && (
-            <div className="grid grid-cols-1 items-start gap-[26px] sm:grid-cols-[190px_minmax(0,1fr)]">
-              <div className="max-w-[190px] overflow-hidden rounded-lg border border-border-strong shadow-[0_14px_32px_rgba(0,0,0,0.52)]">
+            <div className="grid grid-cols-1 items-start gap-7 sm:grid-cols-[184px_minmax(0,1fr)]">
+              <div className="max-w-[184px] overflow-hidden rounded-[3px] bg-[#191C22] ring-1 ring-inset ring-white/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={work.cover}
@@ -46,52 +46,67 @@ export default function WorkModal({
               </div>
 
               <div>
-                <span className="mb-2.5 inline-flex h-[26px] items-center gap-1.5 rounded-full border border-border bg-subtle px-[11px] font-mono text-[11.5px] font-semibold text-foreground">
-                  <span className="text-accent" aria-hidden="true">
-                    ★
+                <p className="eyebrow mb-2 flex items-center gap-2 tabular-nums">
+                  <span className="text-[#D4A853]">
+                    ★ {work.rating.toFixed(2)} / 5.0
                   </span>
-                  <span>{work.rating.toFixed(2)} / 5.0</span>
-                </span>
+                  <span className="text-white/25" aria-hidden="true">
+                    &middot;
+                  </span>
+                  <span>{work.genre}</span>
+                </p>
 
-                <Dialog.Title className="font-sans text-[30px] font-black leading-[1.12] tracking-[-0.025em] text-foreground">
+                <Dialog.Title className="text-2xl font-black leading-tight tracking-tight text-[#F3F1EC] sm:text-3xl">
                   {work.title}
                 </Dialog.Title>
-                <Dialog.Description className="mt-1.5 text-[14px] text-muted">
-                  {work.author} &middot; {work.year} &middot; {work.pages} pages
-                  &middot; {work.genre}
+                <Dialog.Description className="mt-1.5 text-[13.5px] text-[#8E929B] tabular-nums">
+                  {work.author} &middot; {work.year} &middot; {work.pages} pp.
                 </Dialog.Description>
 
-                <p className="mt-3.5 mb-[18px] text-[14px] leading-[1.6] text-secondary">
+                <p className="mt-4 mb-5 text-[14px] leading-[1.62] text-[#C8CBD2]">
                   {work.synopsis}
                 </p>
 
                 <button
                   type="button"
                   onClick={() => onToggleReadlist(work.id)}
-                  className={`inline-flex h-9 items-center justify-center rounded-full border px-[18px] text-[13px] font-semibold transition-colors ${
+                  className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-md border px-4 text-[13px] font-bold transition-colors ${
                     isInReadlist
-                      ? "border-border-strong bg-subtle text-foreground hover:bg-[#2a2622]"
-                      : "border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover"
+                      ? "border-white/12 bg-[#2A2E37] text-[#F3F1EC] hover:bg-[#343944]"
+                      : "border-[#D4A853] bg-[#D4A853] text-[#0C0D10] hover:border-[#E2B969] hover:bg-[#E2B969]"
                   }`}
                 >
-                  {isInReadlist ? "✓ In your readlist" : "+ Add to readlist"}
+                  {isInReadlist ? (
+                    <>
+                      <Check
+                        className="h-3.5 w-3.5 text-[#D4A853]"
+                        aria-hidden="true"
+                      />
+                      <span>In Readlist</span>
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Add to Readlist</span>
+                    </>
+                  )}
                 </button>
 
-                <div className="mt-[18px] border-t border-border pt-3.5">
-                  <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                <div className="mt-6 border-t border-white/[0.08] pt-4">
+                  <p className="eyebrow mb-3 tabular-nums">
                     Canonical Editions ({work.editions.length})
                   </p>
-                  <div className="space-y-1.5">
+                  <div className="divide-y divide-white/[0.06]">
                     {work.editions.map((ed) => (
                       <div
                         key={ed.isbn}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface px-2.5 py-2 text-[12.5px]"
+                        className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-[12.5px]"
                       >
-                        <span className="text-secondary">
-                          <strong className="text-foreground">{ed.lang}</strong>{" "}
+                        <span className="text-[#C8CBD2]">
+                          <strong className="text-[#F3F1EC]">{ed.lang}</strong>{" "}
                           &mdash; {ed.title}
                         </span>
-                        <code className="font-mono text-[11.5px] text-muted">
+                        <code className="font-mono text-[11.5px] text-[#8E929B] tabular-nums">
                           {ed.isbn}
                         </code>
                       </div>
