@@ -4,7 +4,7 @@ interface PantheonLogoProps {
 }
 
 export default function PantheonLogo({
-  size = 26,
+  size = 28,
   className = "",
 }: PantheonLogoProps) {
   return (
@@ -18,26 +18,26 @@ export default function PantheonLogo({
       className={`shrink-0 ${className}`}
     >
       {/* Classical dome */}
-      <path d="M31.8 33.4A18.2 18.2 0 0 1 68.2 33.4Z" fill="#F4F4F2" />
+      <path d="M31.8 33.4A18.2 18.2 0 0 1 68.2 33.4Z" fill="#E6EEF5" />
 
-      {/* Pediment roof */}
+      {/* Arctic teal pediment roof */}
       <path
         d="M50 25.2L80.2 38.4V41.4H19.8V38.4L50 25.2ZM50 29.8L30.4 38.4H69.6L50 29.8Z"
-        fill="#F4F4F2"
+        fill="#57C5B6"
         fillRule="evenodd"
       />
 
       {/* Entablature beam */}
-      <rect x="22.4" y="42.5" width="55.2" height="4" rx="0.4" fill="#F4F4F2" />
+      <rect x="22.4" y="42.5" width="55.2" height="4" rx="0.4" fill="#E6EEF5" />
 
       {/* Four book-spine columns */}
-      <path d="M25.6 47.6H34.4V74.4L25.6 75.5Z" fill="#F4F4F2" />
-      <path d="M38.4 47.6H47.2V73.7L38.4 72.7Z" fill="#F4F4F2" />
-      <path d="M52.8 47.6H61.6V72.7L52.8 73.7Z" fill="#F4F4F2" />
-      <path d="M65.6 47.6H74.4V75.5L65.6 74.4Z" fill="#F4F4F2" />
+      <path d="M25.6 47.6H34.4V74.4L25.6 75.5Z" fill="#E6EEF5" />
+      <path d="M38.4 47.6H47.2V73.7L38.4 72.7Z" fill="#E6EEF5" />
+      <path d="M52.8 47.6H61.6V72.7L52.8 73.7Z" fill="#E6EEF5" />
+      <path d="M65.6 47.6H74.4V75.5L65.6 74.4Z" fill="#E6EEF5" />
 
-      {/* Spine band cutouts */}
-      <g fill="#0F1115" opacity="0.82">
+      {/* Engraved spine cutouts */}
+      <g fill="#0A0D12" opacity="0.72">
         <rect x="27.2" y="51.3" width="5.6" height="1.15" rx="0.2" />
         <rect x="27.2" y="53.6" width="5.6" height="1.15" rx="0.2" />
         <rect x="27.2" y="67.2" width="5.6" height="1.15" rx="0.2" />
@@ -62,13 +62,13 @@ export default function PantheonLogo({
       {/* Open book pages */}
       <path
         d="M18.6 79.6L21.1 76.2H31.8C36.6 74.1 44.3 73.9 48.2 76.6L50 77.9L51.8 76.6C55.7 73.9 63.4 74.1 68.2 76.2H78.9L81.4 79.6H53.8C52 79.6 50.8 80.5 50 81.3C49.2 80.5 48 79.6 46.2 79.6H18.6Z"
-        fill="#F4F4F2"
+        fill="#57C5B6"
       />
 
       {/* Base cradle */}
       <path
         d="M16.5 81.2H45.2L47.3 83.2H52.7L54.8 81.2H83.5V84.1H55.5L53.6 86.1H46.4L44.5 84.1H16.5V81.2Z"
-        fill="#F4F4F2"
+        fill="#57C5B6"
       />
     </svg>
   );

@@ -16,13 +16,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0C0E",
+  themeColor: "#07090C",
 };
 
 export const metadata: Metadata = {
   title: "Pantheon — One canonical work, every edition",
   description:
-    "Pantheon is a book-spine literary archive uniting translations, editions, ratings, and reader notes on one canonical work record.",
+    "Pantheon is a canonical literary catalog uniting translations, editions, ratings, and reader notes on one work page.",
   icons: {
     icon: "/assets/pantheon-logo.svg",
   },
@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${lato.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen overflow-x-hidden bg-[#0B0C0E] font-sans text-[#F4F4F2] antialiased">
+      <body className="min-h-screen overflow-x-clip bg-[#07090C] font-sans text-[#F0F4F8] antialiased">
         {children}
       </body>
     </html>
