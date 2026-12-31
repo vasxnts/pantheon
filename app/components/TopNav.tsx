@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, ChevronDown, LogOut, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { WORKS, type Work } from "@/app/data/catalog";
 import PantheonLogo from "./PantheonLogo";
 
@@ -15,10 +15,10 @@ interface TopNavProps {
 
 const NAV_ITEMS = [
   { id: "discover", label: "Discover", href: "#discover" },
-  { id: "browse", label: "Browse", href: "#top-picks" },
-  { id: "top-250", label: "Top 250", href: "#library" },
+  { id: "browse", label: "Browse", href: "#shelf" },
+  { id: "top-250", label: "Top 250", href: "#broadsheet" },
   { id: "authors", label: "Authors", href: "#authors" },
-  { id: "lists", label: "Lists", href: "#community" },
+  { id: "lists", label: "Lists", href: "#notes" },
 ] as const;
 
 export default function TopNav({
@@ -49,7 +49,8 @@ export default function TopNav({
         w.editions.some(
           (e) =>
             e.isbn.toLowerCase().includes(q) ||
-            e.title.toLowerCase().includes(q)
+            e.title.toLowerCase().includes(q) ||
+            e.lang.toLowerCase().includes(q)
         )
     );
   }, [query]);
@@ -93,18 +94,18 @@ export default function TopNav({
     matches.length > 0 ? Math.min(activeResult, matches.length - 1) : 0;
 
   return (
-    <header className="sticky top-0 z-50 h-16 w-full border-b border-white/[0.08] bg-[#0F1012]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full w-full max-w-[1520px] items-center justify-between gap-4 px-6 lg:px-10">
-        {/* Left: Frameless Emblem + Wordmark + Flat Navigation */}
-        <div className="flex h-full min-w-0 items-center gap-8">
+    <header className="sticky top-0 z-50 h-16 w-full border-b border-[#121211]/15 bg-[#F3EFE6]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-full w-full max-w-[1600px] items-center justify-between gap-4 px-6 lg:px-10">
+        {/* Left: Monochrome Mark + Bold Sentence-Case Wordmark + Flat Links */}
+        <div className="flex h-full min-w-0 items-center gap-8 lg:gap-10">
           <a
             href="#top"
             onClick={() => setActiveNav("discover")}
             className="inline-flex shrink-0 items-center gap-2.5 focus:outline-none"
             aria-label="Pantheon home"
           >
-            <PantheonLogo size={28} />
-            <span className="text-[15px] font-black tracking-[0.18em] text-[#ECE6D8] uppercase">
+            <PantheonLogo size={26} />
+            <span className="text-xl font-black tracking-[-0.03em] text-[#121211]">
               Pantheon
             </span>
           </a>
@@ -120,17 +121,17 @@ export default function TopNav({
                   key={item.id}
                   href={item.href}
                   onClick={() => setActiveNav(item.id)}
-                  className={`relative inline-flex items-center text-[13px] font-bold tracking-[0.02em] whitespace-nowrap transition-colors ${
+                  className={`relative inline-flex items-center text-[14px] whitespace-nowrap transition-colors ${
                     isActive
-                      ? "text-[#F3F1EC]"
-                      : "text-[#8E929B] hover:text-[#F3F1EC]"
+                      ? "font-bold text-[#121211]"
+                      : "font-normal text-[#635E55] hover:text-[#121211]"
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute right-0 -bottom-[1px] left-0 h-[2px] bg-[#C87D55]"
+                      className="absolute right-0 -bottom-[1px] left-0 h-[2px] bg-[#B83227]"
                     />
                   )}
                 </a>
@@ -139,15 +140,15 @@ export default function TopNav({
           </nav>
         </div>
 
-        {/* Center-Right: Rectangular Search + Auth State */}
-        <div className="flex items-center gap-4">
+        {/* Right: Underlined Editorial Search + Inline Readlist + Square Monogram */}
+        <div className="flex items-center gap-5 lg:gap-7">
           <div
             ref={searchWrapRef}
             className="relative hidden w-60 sm:block md:w-72"
             role="search"
           >
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8E929B]"
+              className="pointer-events-none absolute top-1/2 left-0 h-3.5 w-3.5 -translate-y-1/2 text-[#635E55]"
               aria-hidden="true"
             />
             <input
@@ -179,13 +180,13 @@ export default function TopNav({
                   }
                 }
               }}
-              placeholder="Search works, authors, ISBN..."
+              placeholder="Search works, authors, or editions..."
               autoComplete="off"
-              aria-label="Search works, authors, or ISBN"
+              aria-label="Search works, authors, or editions"
               role="combobox"
               aria-controls="search-results"
               aria-expanded={showResults}
-              className="h-9 w-full rounded-md border border-white/10 bg-[#16181C] pr-9 pl-9 text-[13px] text-[#F3F1EC] placeholder:text-[#8E929B] transition-colors focus:border-[#C87D55] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="h-9 w-full rounded-none border-b border-[#121211]/30 bg-transparent pr-6 pl-6 text-[13.5px] text-[#121211] placeholder:text-[#635E55] transition-colors focus:border-[#121211] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query ? (
               <button
@@ -196,14 +197,14 @@ export default function TopNav({
                   setActiveResult(0);
                   inputRef.current?.focus();
                 }}
-                className="absolute top-1/2 right-2.5 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded text-[#8E929B] transition-colors hover:text-[#F3F1EC]"
+                className="absolute top-1/2 right-0 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center text-[#635E55] transition-colors hover:text-[#121211]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             ) : (
               <kbd
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-2.5 inline-flex h-5 min-w-5 -translate-y-1/2 items-center justify-center rounded border border-white/10 px-1 font-mono text-[10px] text-[#8E929B]"
+                className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 font-mono text-[11px] text-[#635E55]"
               >
                 /
               </kbd>
@@ -213,70 +214,65 @@ export default function TopNav({
               <div
                 id="search-results"
                 role="listbox"
-                className="absolute top-[calc(100%+6px)] right-0 left-0 z-50 max-h-[340px] overflow-y-auto rounded-md border border-white/12 bg-[#16181C] p-1"
+                className="absolute top-[calc(100%+8px)] right-0 left-0 z-50 max-h-[340px] overflow-y-auto rounded-[2px] border border-[#121211]/15 bg-[#F3EFE6]"
               >
                 {matches.length === 0 ? (
-                  <p className="px-3 py-4 text-center text-[12px] text-[#8E929B]">
+                  <p className="px-4 py-4 text-center text-[12.5px] text-[#635E55]">
                     No works matching “{query.trim()}”.
                   </p>
                 ) : (
-                  matches.map((w, idx) => {
-                    const selected = idx === safeResultIndex;
-                    return (
-                      <button
-                        key={w.id}
-                        type="button"
-                        role="option"
-                        aria-selected={selected}
-                        onMouseEnter={() => setActiveResult(idx)}
-                        onClick={() => {
-                          onOpenWork(w.id);
-                          setSearchOpen(false);
-                        }}
-                        className={`flex w-full items-center gap-3 rounded-[4px] px-2.5 py-2 text-left transition-colors ${
-                          selected ? "bg-[#1D2026]" : "hover:bg-[#1D2026]"
-                        }`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={w.cover}
-                          alt={`${w.title} cover`}
-                          className="h-11 w-[30px] shrink-0 rounded-[2px] object-cover ring-1 ring-inset ring-white/10"
-                        />
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[13px] font-bold text-[#F3F1EC]">
-                            {w.title}
-                          </span>
-                          <span className="block truncate text-[11.5px] text-[#8E929B] tabular-nums">
-                            {w.author} &middot; {w.year}
-                          </span>
-                        </span>
-                        <span className="shrink-0 text-[11.5px] font-bold text-[#C87D55] tabular-nums">
-                          ★ {w.rating.toFixed(2)}
-                        </span>
-                      </button>
-                    );
-                  })
+                  <ul className="divide-y divide-[#121211]/10">
+                    {matches.map((w, idx) => {
+                      const selected = idx === safeResultIndex;
+                      return (
+                        <li key={w.id}>
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={selected}
+                            onMouseEnter={() => setActiveResult(idx)}
+                            onClick={() => {
+                              onOpenWork(w.id);
+                              setSearchOpen(false);
+                            }}
+                            className={`flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors ${
+                              selected ? "bg-[#EAE4D6]" : "hover:bg-[#EAE4D6]"
+                            }`}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={w.cover}
+                              alt={`${w.title} cover`}
+                              className="h-11 w-[30px] shrink-0 rounded-[2px] object-cover border border-[#121211]/15"
+                            />
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-[13.5px] font-bold text-[#121211]">
+                                {w.title}
+                              </span>
+                              <span className="block truncate text-[12px] text-[#635E55] tabular-nums">
+                                {w.author} &middot; {w.year}
+                              </span>
+                            </span>
+                            <span className="shrink-0 font-mono text-[12px] font-bold text-[#B83227] tabular-nums">
+                              {w.rating.toFixed(2)}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 )}
               </div>
             )}
           </div>
 
           {isSignedIn ? (
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="flex shrink-0 items-center gap-4">
               <a
-                href="#library"
-                className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] font-bold text-[#C8CBD2] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
-                aria-label={`Readlist, ${readlistCount} saved works`}
+                href="#broadsheet"
+                className="text-[13.5px] font-bold text-[#121211] whitespace-nowrap tabular-nums transition-colors hover:text-[#B83227]"
               >
-                <Bookmark
-                  className="h-3.5 w-3.5 text-[#C87D55]"
-                  aria-hidden="true"
-                />
-                <span className="hidden sm:inline">Readlist</span>
-                <span className="rounded bg-[#262A32] px-1.5 py-0.5 text-[11px] font-bold text-[#ECE6D8] tabular-nums">
-                  {readlistCount}
-                </span>
+                Readlist ({readlistCount})
               </a>
 
               <div ref={menuWrapRef} className="relative">
@@ -286,80 +282,73 @@ export default function TopNav({
                   aria-expanded={menuOpen}
                   aria-haspopup="menu"
                   aria-label="Account menu"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/15 bg-[#1D2026] px-2 text-[12px] font-bold text-[#ECE6D8] transition-colors hover:border-white/30"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] bg-[#121211] text-[11px] font-bold tracking-[0.04em] text-[#F3EFE6] transition-colors hover:bg-[#B83227]"
                 >
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[#16181C] text-[10.5px] font-black text-[#ECE6D8] ring-1 ring-white/15">
-                    TV
-                  </span>
-                  <ChevronDown
-                    className="h-3.5 w-3.5 text-[#8E929B]"
-                    aria-hidden="true"
-                  />
+                  TV
                 </button>
 
                 {menuOpen && (
                   <div
                     role="menu"
-                    className="absolute top-[calc(100%+6px)] right-0 z-50 w-48 rounded-md border border-white/12 bg-[#16181C] p-1"
+                    className="absolute top-[calc(100%+8px)] right-0 z-50 w-48 rounded-[2px] border border-[#121211]/15 bg-[#F3EFE6]"
                   >
-                    <div className="border-b border-white/[0.06] px-3 py-2">
-                      <p className="text-[12.5px] font-bold text-[#F3F1EC]">
+                    <div className="border-b border-[#121211]/12 px-3.5 py-2.5">
+                      <p className="text-[13px] font-bold text-[#121211]">
                         Tymofii V.
                       </p>
-                      <p className="text-[11px] text-[#8E929B]">
-                        Member &middot; Demo session
+                      <p className="text-[11.5px] text-[#635E55]">
+                        Archive member
                       </p>
                     </div>
-                    <a
-                      href="#library"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="mt-1 flex items-center justify-between rounded-[4px] px-3 py-2 text-[12.5px] text-[#C8CBD2] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
-                    >
-                      <span>Your readlist</span>
-                      <span className="text-[11px] text-[#8E929B] tabular-nums">
-                        {readlistCount}
-                      </span>
-                    </a>
-                    <a
-                      href="#ratings"
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                      className="block rounded-[4px] px-3 py-2 text-[12.5px] text-[#C8CBD2] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
-                    >
-                      Your ratings
-                    </a>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => {
-                        setMenuOpen(false);
-                        onSignOut();
-                      }}
-                      className="mt-1 flex w-full items-center gap-2 rounded-[4px] border-t border-white/[0.06] px-3 py-2 text-left text-[12.5px] text-[#8E929B] transition-colors hover:bg-[#1D2026] hover:text-[#F3F1EC]"
-                    >
-                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Sign out</span>
-                    </button>
+                    <div className="py-1">
+                      <a
+                        href="#readlist-col"
+                        role="menuitem"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex items-center justify-between px-3.5 py-2 text-[13px] text-[#121211] tabular-nums transition-colors hover:bg-[#EAE4D6]"
+                      >
+                        <span>Your readlist</span>
+                        <span className="text-[#635E55]">{readlistCount}</span>
+                      </a>
+                      <a
+                        href="#ratings-col"
+                        role="menuitem"
+                        onClick={() => setMenuOpen(false)}
+                        className="block px-3.5 py-2 text-[13px] text-[#121211] transition-colors hover:bg-[#EAE4D6]"
+                      >
+                        Your ratings
+                      </a>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          onSignOut();
+                        }}
+                        className="block w-full border-t border-[#121211]/12 px-3.5 py-2 text-left text-[13px] text-[#635E55] transition-colors hover:bg-[#EAE4D6] hover:text-[#121211]"
+                      >
+                        Sign out
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
             </div>
           ) : (
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => onOpenAuth("login")}
-                className="inline-flex h-9 items-center justify-center rounded-md border border-white/15 px-3.5 text-[12.5px] font-bold text-[#F3F1EC] transition-colors hover:bg-white/5"
+                className="text-[13.5px] font-bold text-[#121211] transition-colors hover:text-[#B83227]"
               >
-                Log in
+                Sign in
               </button>
               <button
                 type="button"
                 onClick={() => onOpenAuth("signup")}
-                className="inline-flex h-9 items-center justify-center rounded-md bg-[#ECE6D8] px-3.5 text-[12.5px] font-bold text-[#0F1012] transition-colors hover:bg-[#F5F1E8]"
+                className="inline-flex h-8 items-center justify-center rounded-[2px] bg-[#121211] px-3.5 text-[13px] font-bold text-[#F3EFE6] transition-colors hover:bg-[#B83227]"
               >
-                Sign up
+                Join archive
               </button>
             </div>
           )}

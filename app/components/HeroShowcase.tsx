@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Plus } from "lucide-react";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import { WORKS, type Work } from "@/app/data/catalog";
 
 interface HeroShowcaseProps {
@@ -26,242 +25,265 @@ export default function HeroShowcase({
   onOpenWork,
   onToggleReadlist,
 }: HeroShowcaseProps) {
-  useEffect(() => {
-    FEATURED_SET.forEach((work) => {
-      if (!work.backdrop) return;
-      const img = new Image();
-      img.src = work.backdrop;
-    });
-  }, []);
-
-  const backdropSrc = featuredWork.backdrop ?? "/assets/hero-library.jpg";
   const editionCount = featuredWork.editionCount ?? featuredWork.editions.length;
-  const editionChips =
-    featuredWork.editionChips ?? featuredWork.editions.map((e) => e.lang);
+  const ledgerRows =
+    featuredWork.editionLedger ??
+    featuredWork.editions.slice(0, 3).map((e) => ({
+      year: featuredWork.year,
+      label: `${e.lang} (${e.title})`,
+    }));
+  const remainingEditions = Math.max(0, editionCount - ledgerRows.length);
+  const histogram = featuredWork.histogram ?? [75, 16, 6, 2, 1];
+  const recordNo = featuredWork.recordNo ?? String(featuredWork.popularRank ?? 1).padStart(3, "0");
 
   return (
     <section
       id="discover"
-      aria-label="Canonical spotlight"
-      className="overflow-hidden rounded-lg border border-white/[0.08] bg-[#14161A]"
+      aria-label="Canonical work dossier"
+      className="border-b border-[#121211]/15"
     >
-      {/* Main Widescreen Stage */}
-      <div className="relative flex min-h-[390px] items-center overflow-hidden lg:min-h-[420px]">
-        <AnimatePresence mode="sync" initial={false}>
-          <motion.img
-            key={backdropSrc}
-            src={backdropSrc}
-            alt=""
-            aria-hidden="true"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.72 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45, ease: EASE_EDITORIAL }}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-          />
-        </AnimatePresence>
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#121211]/15">
+        {/* Left Column (4 cols): Physical Artifact Stage */}
+        <div className="flex flex-col justify-between bg-[#EAE4D6] p-8 lg:col-span-4 lg:p-10">
+          <div className="flex flex-1 items-center justify-center py-4">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.button
+                key={featuredWork.id}
+                type="button"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                onClick={() => onOpenWork(featuredWork.id)}
+                aria-label={`Open ${featuredWork.title}`}
+                className="book-spine artifact-book-shadow relative block w-[210px] overflow-hidden rounded-[2px] transition-transform duration-300 hover:-translate-y-1 xl:w-[245px]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={featuredWork.cover}
+                  alt={`${featuredWork.title} cover`}
+                  className="aspect-[2/3] w-full object-cover"
+                />
+              </motion.button>
+            </AnimatePresence>
+          </div>
 
-        {/* Smooth editorial horizontal scrim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111215] via-[#111215]/85 to-[#111215]/40"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111215]/80 via-transparent to-[#111215]/25"
-        />
+          <div className="mt-6 flex items-center justify-between border-t border-[#121211]/12 pt-3 text-[12px] text-[#635E55] tabular-nums">
+            <span>Archive record № {recordNo}</span>
+            <span>First published {featuredWork.year}</span>
+          </div>
+        </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={featuredWork.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
-            className="relative z-10 flex w-full flex-col items-start gap-7 px-7 py-9 sm:flex-row sm:items-center sm:gap-10 sm:px-10 lg:px-12 lg:py-11"
-          >
-            {/* Full-bleed Book Cover */}
-            <button
-              type="button"
-              onClick={() => onOpenWork(featuredWork.id)}
-              aria-label={`Open ${featuredWork.title}`}
-              className="w-[168px] shrink-0 overflow-hidden rounded-[3px] bg-[#1D2026] shadow-2xl ring-1 ring-white/10 transition-transform duration-300 hover:scale-[1.015] sm:w-[190px] lg:w-[215px]"
+        {/* Center Column (5 cols): Work Dossier & Unified Editions Ledger */}
+        <div className="flex flex-col justify-between p-8 lg:col-span-5 lg:p-10">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={featuredWork.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+              className="flex h-full flex-col justify-between"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={featuredWork.cover}
-                alt={`${featuredWork.title} cover`}
-                className="aspect-[2/3] w-full object-cover"
-              />
-            </button>
-
-            {/* Editorial Copy + Edition Unification USP Strip */}
-            <div className="min-w-0 flex-1">
-              <p className="eyebrow mb-3 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-[#C87D55]">Canonical Work</span>
-                <span aria-hidden="true" className="text-white/25">
-                  &middot;
-                </span>
-                <span>{featuredWork.genre}</span>
-              </p>
-
-              <h1 className="text-3xl font-black leading-[1.06] tracking-tight text-[#F3F1EC] sm:text-4xl lg:text-5xl">
-                {featuredWork.title}
-              </h1>
-
-              <p className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] font-medium text-[#C8CBD2] tabular-nums">
-                <span className="text-[#F3F1EC]">{featuredWork.author}</span>
-                <span aria-hidden="true" className="text-white/25">
-                  &middot;
-                </span>
-                <span>{featuredWork.year}</span>
-                <span aria-hidden="true" className="text-white/25">
-                  &middot;
-                </span>
-                <span>{featuredWork.pages} pp.</span>
-                <span aria-hidden="true" className="text-white/25">
-                  &middot;
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="text-[#C87D55]" aria-hidden="true">
-                    ★
+              <div>
+                <p className="mb-4 flex flex-wrap items-center gap-2 text-[13px] text-[#635E55]">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-1.5 w-1.5 rounded-full bg-[#B83227]"
+                  />
+                  <span>Featured canonical work</span>
+                  <span aria-hidden="true" className="text-[#121211]/25">
+                    &middot;
                   </span>
-                  <span className="font-bold text-[#F3F1EC]">
-                    {featuredWork.rating.toFixed(2)}
-                  </span>
-                  {featuredWork.ratingsCount && (
-                    <span className="text-[#8E929B]">
-                      &middot; {featuredWork.ratingsCount}
+                  <span>{featuredWork.genre}</span>
+                </p>
+
+                <h1 className="text-4xl font-black leading-[0.98] tracking-[-0.035em] text-[#121211] sm:text-5xl xl:text-6xl">
+                  {featuredWork.title}
+                </h1>
+
+                <p className="mt-3 text-[15px] text-[#635E55] tabular-nums">
+                  <span className="font-bold text-[#121211]">
+                    {featuredWork.author}
+                  </span>{" "}
+                  &middot; {featuredWork.pages} pages
+                </p>
+
+                {/* Signature Rating Block with 5-bar ink histogram */}
+                <div className="mt-6 flex flex-wrap items-center gap-6 border-y border-[#121211]/12 py-4">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-4xl font-black tracking-[-0.03em] text-[#121211] tabular-nums">
+                      {featuredWork.rating.toFixed(2)}
                     </span>
-                  )}
-                </span>
-              </p>
+                    <span className="text-[12px] text-[#635E55] tabular-nums">
+                      / 5.00
+                    </span>
+                  </div>
 
-              <p className="mt-4 line-clamp-2 max-w-2xl text-[15px] leading-[1.6] text-[#C8CBD2]/90">
-                {featuredWork.synopsis}
-              </p>
+                  <div
+                    className="flex flex-col gap-[3px] min-w-[116px]"
+                    aria-label="Rating distribution from 5 stars to 1 star"
+                  >
+                    {histogram.map((pct, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <span className="w-3 text-right font-mono text-[9.5px] text-[#635E55] tabular-nums">
+                          {5 - i}
+                        </span>
+                        <span className="h-[3px] flex-1 bg-[#121211]/10">
+                          <span
+                            className={`block h-full ${
+                              i === 0 ? "bg-[#B83227]" : "bg-[#121211]"
+                            }`}
+                            style={{ width: `${Math.max(2, pct)}%` }}
+                          />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
 
-              {/* Pantheon USP Strip: Unified Editions */}
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <span className="text-[10.5px] font-bold tracking-[0.12em] text-[#8E929B] uppercase tabular-nums">
-                  {editionCount} Editions Unified:
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {editionChips.map((chip) => (
-                    <span
-                      key={chip}
-                      className="rounded border border-white/[0.1] bg-[#16181C]/80 px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#C8CBD2]"
+                  <span className="text-[12.5px] text-[#635E55] tabular-nums">
+                    {featuredWork.ratingsTotal ?? "Reader archive score"}
+                  </span>
+                </div>
+
+                <p className="mt-5 max-w-xl text-[14.5px] leading-[1.62] text-[#121211]/85">
+                  {featuredWork.synopsis}
+                </p>
+
+                {/* Live Editions Unified Mini-Ledger */}
+                <div className="mt-6">
+                  <div className="flex items-baseline justify-between pb-2">
+                    <span className="text-[12.5px] font-bold text-[#121211] tabular-nums">
+                      {editionCount} editions unified
+                    </span>
+                    <span className="text-[12px] text-[#635E55]">
+                      One canonical record
+                    </span>
+                  </div>
+                  <ul className="divide-y divide-[#121211]/12 border-y border-[#121211]/12 text-[12.5px]">
+                    {ledgerRows.map((row) => (
+                      <li
+                        key={`${row.year}-${row.label}`}
+                        className="flex items-baseline gap-4 py-2"
+                      >
+                        <span className="w-10 shrink-0 font-mono text-[12px] text-[#635E55] tabular-nums">
+                          {row.year}
+                        </span>
+                        <span className="truncate text-[#121211]">
+                          {row.label}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {remainingEditions > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenWork(featuredWork.id)}
+                      className="mt-2 inline-flex items-center gap-1 text-[12px] font-bold text-[#635E55] tabular-nums transition-colors hover:text-[#B83227]"
                     >
-                      {chip}
-                    </span>
-                  ))}
+                      <span>+ {remainingEditions} more editions</span>
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              {/* Crisp Rectangular Action Buttons */}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => onOpenWork(featuredWork.id)}
-                  className="inline-flex h-10 items-center justify-center rounded-md bg-[#ECE6D8] px-5 text-[13px] font-bold text-[#0F1012] transition-colors hover:bg-[#F5F1E8]"
+                  className="inline-flex h-10 items-center justify-center rounded-[2px] bg-[#121211] px-5 text-[13.5px] font-bold text-[#F3EFE6] transition-colors hover:bg-[#B83227]"
                 >
-                  View Work
+                  Open work
                 </button>
                 <button
                   type="button"
                   onClick={() => onToggleReadlist(featuredWork.id)}
-                  className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-md border px-4 text-[13px] font-bold transition-colors ${
+                  className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-[2px] border px-4 text-[13.5px] font-bold transition-colors ${
                     isInReadlist
-                      ? "border-white/20 bg-[#262A32] text-[#ECE6D8] hover:bg-[#2F343E]"
-                      : "border-white/15 bg-transparent text-[#F3F1EC] hover:bg-white/5"
+                      ? "border-[#B83227] bg-[#EAE4D6] text-[#121211]"
+                      : "border-[#121211] bg-transparent text-[#121211] hover:bg-[#121211]/5"
                   }`}
                 >
                   {isInReadlist ? (
                     <>
                       <Check
-                        className="h-3.5 w-3.5 text-[#C87D55]"
+                        className="h-3.5 w-3.5 text-[#B83227]"
+                        strokeWidth={2.5}
                         aria-hidden="true"
                       />
-                      <span>In Readlist</span>
+                      <span>In readlist</span>
                     </>
                   ) : (
                     <>
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Readlist</span>
+                      <span>Add to readlist</span>
                     </>
                   )}
                 </button>
               </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
-      {/* Bottom 4-Column Horizontal Index Selector Bar */}
-      <div
-        role="tablist"
-        aria-label="Featured canonical works"
-        className="grid grid-cols-1 divide-y divide-white/[0.08] border-t border-white/[0.08] bg-[#111215]/90 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
-      >
-        {FEATURED_SET.map((work, index) => {
-          const active = work.id === featuredWork.id;
-          return (
-            <button
-              key={work.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onSelectWork(work.id)}
-              className={`group relative flex items-center gap-3.5 px-5 py-3.5 text-left transition-colors ${
-                active ? "bg-[#16181C]" : "hover:bg-white/[0.03]"
-              }`}
-            >
-              {active && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] bg-[#ECE6D8]"
-                />
-              )}
+        {/* Right Column (3 cols): Live Index Switcher */}
+        <aside
+          aria-label="Highlighted in the archive"
+          className="flex flex-col border-t border-[#121211]/15 lg:col-span-3 lg:border-t-0"
+        >
+          <div className="border-b border-[#121211]/12 px-6 py-4">
+            <h2 className="text-[13.5px] font-bold text-[#121211]">
+              Highlighted in the archive
+            </h2>
+          </div>
 
-              <span
-                className={`font-mono text-[11px] font-bold tabular-nums ${
-                  active ? "text-[#C87D55]" : "text-[#8E929B]"
-                }`}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
+          <ul className="flex flex-1 flex-col divide-y divide-[#121211]/12">
+            {FEATURED_SET.map((work, index) => {
+              const active = work.id === featuredWork.id;
+              return (
+                <li key={work.id} className="flex-1">
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onSelectWork(work.id)}
+                    className={`flex h-full w-full items-center gap-3.5 border-l-[3px] px-5 py-4 text-left transition-colors ${
+                      active
+                        ? "border-[#B83227] bg-[#EAE4D6]"
+                        : "border-transparent hover:bg-[#EAE4D6]/55"
+                    }`}
+                  >
+                    <span className="w-5 shrink-0 font-mono text-[11.5px] font-bold text-[#B83227] tabular-nums">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
 
-              <span className="w-8 shrink-0 overflow-hidden rounded-[2px] bg-[#1D2026] ring-1 ring-white/10">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={work.cover}
-                  alt=""
-                  className="aspect-[2/3] w-full object-cover"
-                />
-              </span>
+                    <span className="w-10 shrink-0 overflow-hidden rounded-[2px] border border-[#121211]/15 bg-[#EAE4D6]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={work.cover}
+                        alt=""
+                        className="aspect-[2/3] w-full object-cover"
+                      />
+                    </span>
 
-              <span className="min-w-0 flex-1">
-                <span
-                  className={`block truncate text-[13px] font-bold leading-tight ${
-                    active
-                      ? "text-[#F3F1EC]"
-                      : "text-[#C8CBD2] group-hover:text-[#F3F1EC]"
-                  }`}
-                >
-                  {work.title}
-                </span>
-                <span className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[#8E929B] tabular-nums">
-                  <span className="truncate">{work.shortAuthor ?? work.author}</span>
-                  <span aria-hidden="true" className="text-white/20">
-                    &middot;
-                  </span>
-                  <span className="shrink-0 font-bold text-[#C87D55]">
-                    ★ {work.rating.toFixed(2)}
-                  </span>
-                </span>
-              </span>
-            </button>
-          );
-        })}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13.5px] font-bold leading-snug text-[#121211]">
+                        {work.title}
+                      </span>
+                      <span className="mt-0.5 block truncate text-[12px] text-[#635E55] tabular-nums">
+                        {work.shortAuthor ?? work.author} &middot; {work.year}
+                      </span>
+                    </span>
+
+                    <span className="shrink-0 font-mono text-[12.5px] font-bold text-[#121211] tabular-nums">
+                      {work.rating.toFixed(2)}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
       </div>
     </section>
   );

@@ -56,119 +56,129 @@ export default function TopPicksCarousel({
     setStartIndex((prev) => mod(prev + step, total));
   }, [total, step]);
 
+  const startLabel = startIndex + 1;
+  const endLabel = mod(startIndex + Math.min(visibleCount, total) - 1, total) + 1;
+
   return (
     <section
-      id="top-picks"
-      aria-labelledby="picks-heading"
-      className="mt-14"
+      id="shelf"
+      aria-labelledby="shelf-heading"
+      className="mx-auto mt-14 w-full max-w-[1600px] px-6 lg:px-10"
     >
       <SectionHeader
-        id="picks-heading"
-        title="Top Picks for You"
-        label={`Curated · ${total} works`}
+        id="shelf-heading"
+        title="Selected for your shelf"
+        meta={`${startLabel}–${endLabel} of ${total} works`}
         onPrev={handlePrev}
         onNext={handleNext}
-        prevLabel="Previous picks"
-        nextLabel="Next picks"
+        prevLabel="Previous shelf works"
+        nextLabel="Next shelf works"
       />
 
-      <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+      {/* Row 1: Physical Hardcovers Resting Upright on a 2px Ink Shelf Line */}
+      <div className="grid grid-cols-2 items-end gap-x-6 gap-y-8 border-b-2 border-[#121211] pt-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+        {visibleItems.map((work) => (
+          <div key={work.id} className="group flex min-w-0 flex-col justify-end">
+            <button
+              type="button"
+              onClick={() => onOpenWork(work.id)}
+              aria-label={`Open ${work.title}`}
+              className="book-spine shelf-book-shadow relative block aspect-[2/3] w-full overflow-hidden rounded-[2px] bg-[#EAE4D6] transition-transform duration-300 ease-out hover:-translate-y-2 focus:outline-none"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={work.cover}
+                alt={`${work.title} cover`}
+                className="h-full w-full object-cover"
+              />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      {/* Row 2: Clean Typographic Catalog Strip Directly Below the Shelf Line */}
+      <div className="grid grid-cols-2 gap-x-6 gap-y-6 pt-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
         {visibleItems.map((work) => {
           const inList = readlistIds.includes(work.id);
           const isStarred = starredIds.has(work.id);
 
           return (
-            <article key={work.id} className="group flex min-w-0 flex-col">
-              {/* 100% Untouched Book Cover */}
+            <div key={work.id} className="flex min-w-0 flex-col">
               <button
                 type="button"
                 onClick={() => onOpenWork(work.id)}
-                aria-label={`Open ${work.title}`}
-                className="block aspect-[2/3] w-full overflow-hidden rounded-[3px] bg-[#1D2026] ring-1 ring-white/10 focus:outline-none"
+                className="truncate text-left text-[13.5px] font-bold leading-snug text-[#121211] transition-colors hover:text-[#B83227]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={work.cover}
-                  alt={`${work.title} cover`}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                />
+                {work.title}
               </button>
+              <p className="mt-0.5 truncate text-[12px] text-[#635E55] tabular-nums">
+                {work.shortAuthor ?? work.author} &middot; {work.year}
+              </p>
 
-              {/* Compact Metadata & Action Icons Below Cover */}
-              <div className="mt-2.5 flex flex-col">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 text-[12px] font-bold text-[#F3F1EC] tabular-nums">
-                    <span className="text-[#C87D55]" aria-hidden="true">
-                      ★
-                    </span>
-                    <span>{work.rating.toFixed(2)}</span>
+              <div className="mt-2.5 flex items-center justify-between border-t border-[#121211]/10 pt-2">
+                <span className="inline-flex items-center gap-1 font-mono text-[12px] font-bold text-[#121211] tabular-nums">
+                  <span className="text-[#B83227]" aria-hidden="true">
+                    ★
                   </span>
+                  <span>{work.rating.toFixed(2)}</span>
+                </span>
 
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => onToggleReadlist(work.id)}
-                      aria-label={
-                        inList
-                          ? `Remove ${work.title} from readlist`
-                          : `Add ${work.title} to readlist`
-                      }
-                      aria-pressed={inList}
-                      title={inList ? "In readlist" : "Add to readlist"}
-                      className={`inline-flex h-6 w-6 items-center justify-center rounded transition-colors ${
-                        inList
-                          ? "bg-[#262A32] text-[#ECE6D8]"
-                          : "text-[#8E929B] hover:bg-white/[0.06] hover:text-[#ECE6D8]"
-                      }`}
-                    >
-                      {inList ? (
-                        <Check className="h-3.5 w-3.5 text-[#C87D55]" strokeWidth={2.5} />
-                      ) : (
-                        <Plus className="h-3.5 w-3.5" strokeWidth={2.2} />
-                      )}
-                    </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onToggleStar(work.id)}
+                    aria-label={
+                      isStarred
+                        ? `Remove star on ${work.title}`
+                        : `Star ${work.title}`
+                    }
+                    aria-pressed={isStarred}
+                    className={`inline-flex items-center transition-colors ${
+                      isStarred
+                        ? "text-[#B83227]"
+                        : "text-[#635E55] hover:text-[#121211]"
+                    }`}
+                  >
+                    <Star
+                      className="h-3.5 w-3.5"
+                      fill={isStarred ? "currentColor" : "none"}
+                      strokeWidth={1.8}
+                    />
+                  </button>
 
-                    <button
-                      type="button"
-                      onClick={() => onToggleStar(work.id)}
-                      aria-label={
-                        isStarred
-                          ? `Remove rating star on ${work.title}`
-                          : `Rate ${work.title}`
-                      }
-                      aria-pressed={isStarred}
-                      title={isStarred ? "Starred" : "Rate"}
-                      className={`inline-flex h-6 w-6 items-center justify-center rounded transition-colors ${
-                        isStarred
-                          ? "text-[#C87D55]"
-                          : "text-[#8E929B] hover:bg-white/[0.06] hover:text-[#ECE6D8]"
-                      }`}
-                    >
-                      <Star
-                        className="h-3.5 w-3.5"
-                        fill={isStarred ? "currentColor" : "none"}
-                        strokeWidth={1.9}
-                      />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onToggleReadlist(work.id)}
+                    aria-label={
+                      inList
+                        ? `Remove ${work.title} from readlist`
+                        : `Save ${work.title} to readlist`
+                    }
+                    aria-pressed={inList}
+                    className={`inline-flex items-center gap-0.5 text-[11.5px] font-bold transition-colors ${
+                      inList
+                        ? "text-[#B83227]"
+                        : "text-[#635E55] hover:text-[#121211]"
+                    }`}
+                  >
+                    {inList ? (
+                      <>
+                        <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                        <span>Saved</span>
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
+                        <span>Save</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenWork(work.id)}
-                  className="mt-1 truncate text-left text-[13.5px] font-bold leading-snug text-[#F3F1EC] transition-colors hover:text-[#ECE6D8]"
-                >
-                  {work.title}
-                </button>
-                <p className="mt-0.5 truncate text-[12px] text-[#8E929B] tabular-nums">
-                  {work.shortAuthor ?? work.author} &middot; {work.year}
-                </p>
               </div>
-            </article>
+            </div>
           );
         })}
       </div>
-
     </section>
   );
 }

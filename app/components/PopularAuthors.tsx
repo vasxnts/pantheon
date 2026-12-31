@@ -62,11 +62,15 @@ export default function PopularAuthors() {
   const visibleAuthors = AUTHORS.slice(safeOffset, safeOffset + visibleCount);
 
   return (
-    <section id="authors" aria-labelledby="authors-heading" className="mt-14">
+    <section
+      id="authors"
+      aria-labelledby="authors-heading"
+      className="mx-auto mt-14 w-full max-w-[1600px] px-6 lg:px-10"
+    >
       <SectionHeader
         id="authors-heading"
-        title="Most Popular Authors"
-        label={`${safeOffset + 1}–${Math.min(total, safeOffset + visibleCount)} of ${total}`}
+        title="Most read authors"
+        meta={`${safeOffset + 1}–${Math.min(total, safeOffset + visibleCount)} of ${total}`}
         onPrev={() => setOffset((prev) => Math.max(0, prev - step))}
         onNext={() => setOffset((prev) => Math.min(maxOffset, prev + step))}
         prevDisabled={safeOffset === 0}
@@ -75,7 +79,7 @@ export default function PopularAuthors() {
         nextLabel="Next authors"
       />
 
-      <div className="grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
         {visibleAuthors.map((author) => {
           const wikiSrc = wikiPhotos[author.wikiTitle];
           const useWiki = Boolean(wikiSrc && !failedUrls[wikiSrc]);
@@ -84,52 +88,45 @@ export default function PopularAuthors() {
           const resolvedSrc = useWiki ? wikiSrc : fallbackSrc;
 
           return (
-            <article
-              key={author.rank}
-              className="group flex flex-col items-center rounded-md px-2 py-3 text-center transition-colors hover:bg-[#16181C]"
-            >
-              <div className="relative mb-3.5 h-28 w-28 overflow-hidden rounded-full bg-[#1D2026] ring-1 ring-white/15">
+            <article key={author.rank} className="group flex min-w-0 flex-col">
+              {/* Vertical Rectangular Monograph Plate */}
+              <div className="aspect-[4/5] w-full overflow-hidden rounded-[2px] border border-[#121211]/15 bg-[#EAE4D6]">
                 {resolvedSrc ? (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={resolvedSrc}
-                      alt={author.name}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      onError={() => {
-                        setFailedUrls((prev) => ({
-                          ...prev,
-                          [resolvedSrc]: true,
-                        }));
-                      }}
-                      className="h-full w-full object-cover object-[center_20%] transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="portrait-vignette pointer-events-none absolute inset-0 rounded-full"
-                    />
-                  </>
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={resolvedSrc}
+                    alt={author.name}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={() => {
+                      setFailedUrls((prev) => ({
+                        ...prev,
+                        [resolvedSrc]: true,
+                      }));
+                    }}
+                    className="h-full w-full object-cover object-[center_20%] grayscale contrast-110 transition-all duration-300 group-hover:grayscale-0 group-hover:contrast-100"
+                  />
                 ) : (
-                  <span className="flex h-full w-full items-center justify-center text-lg font-black tracking-wider text-[#8E929B]">
+                  <span className="flex h-full w-full items-center justify-center font-mono text-lg font-bold text-[#635E55]">
                     {author.initials}
                   </span>
                 )}
               </div>
 
-              <div className="flex w-full items-baseline justify-center gap-1.5">
-                <span className="font-mono text-[11px] font-bold text-[#C87D55] tabular-nums">
+              {/* Left-Aligned Editorial Caption */}
+              <div className="mt-3 flex items-baseline gap-1.5">
+                <span className="shrink-0 font-mono text-[11px] font-bold text-[#B83227] tabular-nums">
                   {String(author.rank).padStart(2, "0")}
                 </span>
-                <h3 className="truncate text-[14px] font-bold tracking-tight text-[#F3F1EC]">
+                <h3 className="truncate text-[14px] font-bold leading-snug text-[#121211]">
                   {author.name}
                 </h3>
               </div>
 
-              <p className="mt-0.5 w-full truncate text-[12px] text-[#8E929B]">
+              <p className="mt-0.5 truncate text-[12px] text-[#635E55]">
                 {author.work}
               </p>
-              <p className="mt-1 text-[11px] font-bold text-[#8E929B]/80 tabular-nums">
+              <p className="mt-1 text-[11.5px] text-[#635E55] tabular-nums">
                 {author.readers}
               </p>
             </article>

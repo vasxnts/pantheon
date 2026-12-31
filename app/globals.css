@@ -1,38 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f1012;
-  --foreground: #f3f1ec;
-  --surface: #16181c;
-  --surface-hero: #14161a;
-  --surface-elevated: #1d2026;
-  --input-bg: #16181c;
-  --ivory: #ece6d8;
-  --ivory-hover: #f5f1e8;
-  --accent: #c87d55;
-  --accent-hover: #d78e66;
-  --saved: #262a32;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --ink-secondary: #c8cbd2;
-  --ink-muted: #8e929b;
-  color-scheme: dark;
+  --paper: #f3efe6;
+  --vellum: #eae4d6;
+  --ink: #121211;
+  --graphite: #635e55;
+  --rule: rgba(18, 18, 17, 0.14);
+  --rule-subtle: rgba(18, 18, 17, 0.1);
+  --vermilion: #b83227;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-ivory: var(--ivory);
-  --color-saved: var(--saved);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-muted: var(--ink-muted);
-  --color-secondary: var(--ink-secondary);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-surface: var(--vellum);
+  --color-muted: var(--graphite);
+  --color-accent: var(--vermilion);
+  --color-rule: var(--rule);
 
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
@@ -42,14 +27,14 @@
 @layer base {
   html {
     overflow-x: clip;
-    scroll-padding-top: 80px;
-    background: var(--background);
+    scroll-padding-top: 76px;
+    background: var(--paper);
   }
 
   body {
     overflow-x: clip;
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -64,25 +49,41 @@
     cursor: not-allowed;
   }
 
+  ::selection {
+    background: #121211;
+    color: #f3efe6;
+  }
+
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    scrollbar-color: rgba(18, 18, 17, 0.24) transparent;
   }
 }
 
-.eyebrow {
-  font-size: 11px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+/* Tactile physical hardcover spine crease sheen */
+.book-spine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(18, 18, 17, 0.22) 0%,
+    rgba(255, 255, 255, 0.18) 3%,
+    rgba(18, 18, 17, 0.1) 6%,
+    transparent 12%,
+    transparent 96%,
+    rgba(18, 18, 17, 0.08) 100%
+  );
 }
 
-.portrait-vignette {
-  background: radial-gradient(
-    circle at 50% 42%,
-    transparent 52%,
-    rgba(15, 16, 18, 0.58) 100%
-  );
+/* Subtle grounded contact shadow beneath upright books on the shelf line */
+.shelf-book-shadow {
+  box-shadow:
+    0 1px 0 rgba(18, 18, 17, 0.45),
+    6px 10px 16px -8px rgba(18, 18, 17, 0.28);
+}
+
+.artifact-book-shadow {
+  box-shadow: 12px 18px 32px rgba(18, 18, 17, 0.22);
 }
