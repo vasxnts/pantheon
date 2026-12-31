@@ -53,7 +53,7 @@ export default function WorkModal({
                   <span>{work.rating.toFixed(2)} / 5.0</span>
                 </span>
 
-                <Dialog.Title className="font-serif text-[30px] font-bold leading-[1.12] text-foreground">
+                <Dialog.Title className="font-sans text-[30px] font-black leading-[1.12] tracking-[-0.025em] text-foreground">
                   {work.title}
                 </Dialog.Title>
                 <Dialog.Description className="mt-1.5 text-[14px] text-muted">

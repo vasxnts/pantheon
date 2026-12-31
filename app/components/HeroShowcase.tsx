@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BookOpen, ChevronRight } from "lucide-react";
 import { WORKS, type Work } from "@/app/data/catalog";
@@ -25,6 +26,17 @@ export default function HeroShowcase({
   onOpenWork,
   onToggleReadlist,
 }: HeroShowcaseProps) {
+  // Preload all featured book backdrops so switching feels instantaneous.
+  useEffect(() => {
+    TOP_FOUR.forEach((work) => {
+      if (!work.backdrop) return;
+      const img = new Image();
+      img.src = work.backdrop;
+    });
+  }, []);
+
+  const backdropSrc = featuredWork.backdrop ?? "/assets/hero-library.jpg";
+
   return (
     <section
       id="discover"
@@ -33,29 +45,38 @@ export default function HeroShowcase({
     >
       {/* Featured Work Hero Card */}
       <article className="relative flex min-h-[448px] items-end overflow-hidden rounded-[14px] border border-border bg-[#0b0908] shadow-[0_18px_46px_rgba(0,0,0,0.48)]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/hero-library.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full scale-[1.01] object-cover object-center opacity-75"
-        />
-        <div className="hero-scrim absolute inset-0" aria-hidden="true" />
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.img
+            key={backdropSrc}
+            src={backdropSrc}
+            alt=""
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 0.88, scale: 1.01 }}
+            exit={{ opacity: 0 }}
+            transition={{
+              opacity: { duration: 0.55, ease: EASE_EDITORIAL },
+              scale: { duration: 1.05, ease: EASE_EDITORIAL },
+            }}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center will-change-[opacity,transform]"
+          />
+        </AnimatePresence>
+        <div className="hero-scrim pointer-events-none absolute inset-0" aria-hidden="true" />
 
         <AnimatePresence mode="wait">
           <motion.div
             key={featuredWork.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.34, ease: EASE_EDITORIAL }}
             className="relative z-10 flex w-full flex-col items-start gap-5 px-6 py-7 sm:flex-row sm:items-end sm:gap-[32px] sm:px-[38px] sm:pt-9 sm:pb-[36px]"
           >
             <motion.div
-              initial={{ scale: 0.96 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.34, ease: EASE_EDITORIAL }}
-              className="aspect-[2/2.9] w-[150px] shrink-0 overflow-hidden rounded-[6px] bg-[#1e1b18] shadow-[0_22px_48px_rgba(0,0,0,0.68),0_0_0_1px_rgba(255,255,255,0.1)] sm:w-[190px]"
+              initial={{ scale: 0.95, opacity: 0.7 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
+              className="aspect-[2/2.9] w-[150px] shrink-0 overflow-hidden rounded-[6px] bg-[#1e1b18] shadow-[0_22px_48px_rgba(0,0,0,0.68),0_0_0_1px_rgba(255,255,255,0.12)] sm:w-[190px]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -73,38 +94,40 @@ export default function HeroShowcase({
                   </span>
                   <span>{featuredWork.rating.toFixed(2)} / 5.0</span>
                 </span>
-                <span className="text-[13px] text-[#e8e1d7]/80">
+                <span className="text-[13px] font-medium text-[#e8e1d7]/85">
                   {featuredWork.genre}
                 </span>
               </div>
 
-              <h1 className="font-serif text-[clamp(32px,3.6vw,50px)] font-bold leading-[1.06] tracking-[-0.02em] text-[#f7f3ec]">
+              <h1 className="font-sans text-[clamp(32px,3.6vw,50px)] font-black leading-[1.06] tracking-[-0.025em] text-[#f7f3ec]">
                 {featuredWork.title}
               </h1>
-              <p className="mt-2.5 text-[14px] text-[#e5ddd2]/80">
+              <p className="mt-2.5 text-[14px] text-[#e5ddd2]/82">
                 {featuredWork.author} &middot; {featuredWork.year} &middot;{" "}
                 {featuredWork.pages} pages
               </p>
-              <p className="mt-3 mb-[22px] max-w-[520px] text-[14px] leading-[1.58] text-[#dcd4c9]/86">
+              <p className="mt-3 mb-[22px] max-w-[520px] text-[14.5px] leading-[1.58] text-[#dcd4c9]/88">
                 {featuredWork.synopsis}
               </p>
 
               <div className="flex flex-wrap items-center gap-3">
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => onOpenWork(featuredWork.id)}
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-accent bg-accent px-5 text-[13px] font-semibold whitespace-nowrap text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-accent bg-accent px-5 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_8px_22px_rgba(184,41,74,0.32)] transition-colors hover:border-accent-hover hover:bg-accent-hover"
                 >
                   <BookOpen className="h-[15px] w-[15px]" aria-hidden="true" />
                   <span>View work</span>
-                </button>
-                <button
+                </motion.button>
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => onToggleReadlist(featuredWork.id)}
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-white/22 bg-white/10 px-5 text-[13px] font-semibold whitespace-nowrap text-[#f5f0e8] backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/16"
+                  className="inline-flex h-10 items-center justify-center rounded-full border border-white/22 bg-white/10 px-5 text-[13px] font-bold whitespace-nowrap text-[#f5f0e8] backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/16"
                 >
                   {isInReadlist ? "✓ In readlist" : "+ Add to readlist"}
-                </button>
+                </motion.button>
               </div>
             </div>
           </motion.div>
@@ -119,7 +142,7 @@ export default function HeroShowcase({
         <div className="mb-3.5 flex items-baseline justify-between gap-3">
           <h2
             id="popular-heading"
-            className="font-serif text-[20px] font-bold tracking-[-0.015em] text-[#e05272]"
+            className="font-sans text-[20px] font-black tracking-[-0.02em] text-[#e05272]"
           >
             Popular works now
           </h2>
@@ -133,9 +156,10 @@ export default function HeroShowcase({
           {TOP_FOUR.map((w) => {
             const active = w.id === featuredWork.id;
             return (
-              <button
+              <motion.button
                 key={w.id}
                 type="button"
+                whileTap={{ scale: 0.985 }}
                 aria-pressed={active}
                 onClick={() => onSelectWork(w.id)}
                 className={`flex w-full items-center gap-[13px] rounded-[10px] border px-[11px] py-[9px] text-left transition-all ${
@@ -168,14 +192,14 @@ export default function HeroShowcase({
                     {w.author} &middot; {w.year}
                   </span>
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
 
         <a
           href="#top-picks"
-          className="mt-3.5 flex items-center justify-between border-t border-border pt-3 text-[12.5px] font-semibold text-foreground transition-colors hover:text-accent"
+          className="mt-3.5 flex items-center justify-between border-t border-border pt-3 text-[12.5px] font-bold text-foreground transition-colors hover:text-accent"
         >
           <span>Browse all popular works</span>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

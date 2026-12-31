@@ -30,8 +30,8 @@ export default function AuthModal({ mode, onClose, onSubmit }: AuthModalProps) {
           </Dialog.Close>
 
           <div className="mb-5 text-center">
-            <PantheonLogo size={38} className="mx-auto mb-3" />
-            <Dialog.Title className="font-serif text-[24px] font-bold text-foreground">
+            <PantheonLogo size={46} className="mx-auto mb-3.5" />
+            <Dialog.Title className="font-sans text-[24px] font-black tracking-[-0.02em] text-foreground">
               {isSignup
                 ? "Create your Pantheon account"
                 : "Sign in to Pantheon"}

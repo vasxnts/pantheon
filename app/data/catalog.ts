@@ -15,6 +15,7 @@ export interface Work {
   genre: string;
   cover: string;
   fallback: string;
+  backdrop?: string;
   popularRank?: number;
   synopsis: string;
   editions: WorkEdition[];
@@ -26,6 +27,7 @@ export interface Author {
   work: string;
   readers: string;
   photo: string;
+  wikiTitle: string;
   initials: string;
   tone: "navy" | "sepia" | "slate";
 }
@@ -56,6 +58,7 @@ export const WORKS: Work[] = [
     genre: "Philosophical novel",
     cover: "/assets/covers/brothers-karamazov.jpg",
     fallback: "/assets/covers/brothers-karamazov.jpg",
+    backdrop: "/assets/backdrops/brothers-karamazov.jpg",
     popularRank: 1,
     synopsis:
       "Three estranged brothers—sensualist Dmitri, rationalist Ivan, and devout Alyosha—are drawn into a fatal family reckoning over faith, free will, and moral guilt.",
@@ -76,6 +79,7 @@ export const WORKS: Work[] = [
     genre: "Philosophical sci-fi",
     cover: "/assets/covers/solaris.jpg",
     fallback: "/assets/covers/solaris.svg",
+    backdrop: "/assets/backdrops/solaris.jpg",
     popularRank: 2,
     synopsis:
       "Aboard a station orbiting a sentient oceanic planet, psychologists confront physical incarnations of their most guarded memories.",
@@ -96,6 +100,7 @@ export const WORKS: Work[] = [
     genre: "Epic science fiction",
     cover: "/assets/covers/dune.jpg",
     fallback: "/assets/covers/dune.jpg",
+    backdrop: "/assets/backdrops/dune.jpg",
     popularRank: 3,
     synopsis:
       "Exiled to the desert world Arrakis, young Paul Atreides navigates imperial betrayal, scarce water, and prophetic ecology amid the spice trade.",
@@ -116,6 +121,7 @@ export const WORKS: Work[] = [
     genre: "Historical fiction",
     cover: "/assets/covers/austerlitz.jpg",
     fallback: "/assets/covers/austerlitz.svg",
+    backdrop: "/assets/backdrops/austerlitz.jpg",
     popularRank: 4,
     synopsis:
       "An architectural historian haunted by railway stations slowly uncovers his erased childhood and the buried memory of postwar Europe.",
@@ -316,6 +322,7 @@ export const AUTHORS: Author[] = [
     work: "The Brothers Karamazov",
     readers: "61.4k readers",
     photo: "/assets/authors/dostoevsky.jpg",
+    wikiTitle: "Fyodor_Dostoevsky",
     initials: "FD",
     tone: "slate",
   },
@@ -325,6 +332,7 @@ export const AUTHORS: Author[] = [
     work: "The Housemaid",
     readers: "54.2k readers",
     photo: "/assets/authors/mcfadden.jpg",
+    wikiTitle: "Freida_McFadden",
     initials: "FM",
     tone: "navy",
   },
@@ -334,6 +342,7 @@ export const AUTHORS: Author[] = [
     work: "Thus Spoke Zarathustra",
     readers: "48.9k readers",
     photo: "/assets/authors/nietzsche.jpg",
+    wikiTitle: "Friedrich_Nietzsche",
     initials: "FN",
     tone: "sepia",
   },
@@ -343,6 +352,7 @@ export const AUTHORS: Author[] = [
     work: "War and Peace",
     readers: "45.1k readers",
     photo: "/assets/authors/tolstoy.jpg",
+    wikiTitle: "Leo_Tolstoy",
     initials: "LT",
     tone: "slate",
   },
@@ -352,6 +362,7 @@ export const AUTHORS: Author[] = [
     work: "Hamlet",
     readers: "42.3k readers",
     photo: "/assets/authors/shakespeare.jpg",
+    wikiTitle: "William_Shakespeare",
     initials: "WS",
     tone: "sepia",
   },
@@ -361,6 +372,7 @@ export const AUTHORS: Author[] = [
     work: "Solaris",
     readers: "38.6k readers",
     photo: "/assets/authors/lem.jpg",
+    wikiTitle: "Stanisław_Lem",
     initials: "SL",
     tone: "slate",
   },
@@ -370,6 +382,7 @@ export const AUTHORS: Author[] = [
     work: "Drive Your Plow",
     readers: "36.8k readers",
     photo: "/assets/authors/tokarczuk.jpg",
+    wikiTitle: "Olga_Tokarczuk",
     initials: "OT",
     tone: "sepia",
   },
@@ -379,6 +392,7 @@ export const AUTHORS: Author[] = [
     work: "The Red and the Black",
     readers: "29.4k readers",
     photo: "/assets/authors/stendhal.jpg",
+    wikiTitle: "Stendhal",
     initials: "ST",
     tone: "navy",
   },
@@ -388,6 +402,7 @@ export const AUTHORS: Author[] = [
     work: "An American Tragedy",
     readers: "24.7k readers",
     photo: "/assets/authors/dreiser.jpg",
+    wikiTitle: "Theodore_Dreiser",
     initials: "TD",
     tone: "slate",
   },

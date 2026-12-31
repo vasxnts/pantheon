@@ -15,7 +15,7 @@ export default function TopNews() {
           />
           <h2
             id="news-heading"
-            className="font-serif text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-foreground"
+            className="font-sans text-[26px] font-black leading-[1.15] tracking-[-0.025em] text-foreground"
           >
             Top news
           </h2>

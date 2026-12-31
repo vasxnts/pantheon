@@ -32,7 +32,7 @@ export default function RatingsCarousel() {
           />
           <h2
             id="ratings-heading"
-            className="font-serif text-[26px] font-bold leading-[1.15] tracking-[-0.02em] text-foreground"
+            className="font-sans text-[26px] font-black leading-[1.15] tracking-[-0.025em] text-foreground"
           >
             Your ratings
           </h2>

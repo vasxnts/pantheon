@@ -110,7 +110,7 @@ export default function PantheonHome() {
 
       <footer className="border-t border-border bg-[#12100e]">
         <div className="flex w-full flex-col items-start justify-between gap-4 px-5 py-[22px] sm:flex-row sm:items-center md:px-6">
-          <span className="font-serif text-[16px] font-bold text-foreground">
+          <span className="font-sans text-[15px] font-black tracking-[0.16em] text-foreground uppercase">
             Pantheon
           </span>
           <span className="text-[12px] text-muted">
